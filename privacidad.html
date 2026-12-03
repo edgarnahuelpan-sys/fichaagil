@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Privacidad — FichaAgil</title>
+  <meta name="description" content="Política de privacidad oficial de la extensión FichaAgil para Chrome y Microsoft Edge. Cero recolección de datos clínicos ni envío a servidores externos." />
+  <link rel="icon" type="image/png" href="assets/icon128.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/icon128.png" alt="Logo FichaAgil" />
+        <span>FichaAgil</span>
+      </a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="index.html#tutorial">Tutorial</a>
+        <a href="index.html#repositorio">Repositorio de Packs</a>
+        <a href="index.html#faq">Preguntas frecuentes</a>
+        <a href="privacidad.html">Privacidad</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-sm" href="index.html">← Volver al inicio</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <article class="prose-wrap">
+        <span class="eyebrow">Transparencia y Seguridad Clínica</span>
+        <h1>Política de Privacidad de FichaAgil</h1>
+        <p class="prose-date">Última actualización: diciembre de 2026 · Aplica a FichaAgil v3.0+ (Google Chrome y Microsoft Edge)</p>
+
+        <div class="prose-highlight">
+          <strong>Resumen directo:</strong> FichaAgil <strong>no recopila, no vende y no envía a ningún servidor externo</strong> datos personales ni información clínica de pacientes. Toda la memoria opcional de pacientes y el PIN local permanecen estrictamente en tu propio computador.
+        </div>
+
+        <h2>1. Propósito único de la extensión</h2>
+        <p>
+          FichaAgil es una herramienta gratuita e independiente de productividad destinada a ayudar a profesionales de Atención Primaria de Salud (APS) a completar formularios repetitivos mediante plantillas configurables por el propio usuario y textos rápidos. FichaAgil <strong>no guarda ni envía fichas automáticamente</strong>; el profesional siempre revisa y confirma manualmente cada registro.
+        </p>
+
+        <h2>2. Qué datos se almacenan y dónde</h2>
+        <ul>
+          <li>
+            <strong>Plantillas propias, textos predeterminados y preferencias de interfaz (<code>chrome.storage.sync</code>):</strong>
+            si activas la sincronización opcional de tu navegador, Chrome o Edge sincronizan únicamente tus plantillas de texto, códigos de referencia y preferencias usando la cuenta privada de tu propio navegador. Estos elementos <strong>nunca</strong> contienen datos de pacientes.
+          </li>
+          <li>
+            <strong>Memoria local opcional de última atención (<code>chrome.storage.local</code>):</strong>
+            si el profesional decide mantener activada la memoria local de pacientes, el navegador guarda únicamente en ese computador específico el identificador del usuario, fecha de última atención y diagnósticos/prestaciones previas para agilizar controles repetitivos. Esta memoria puede desactivarse o borrarse en cualquier momento desde la pestaña <strong>Config</strong>.
+          </li>
+          <li>
+            <strong>PIN de bloqueo local (<code>chrome.storage.local</code>):</strong>
+            si activas el bloqueo por PIN para equipos compartidos, el PIN se almacena únicamente en forma de hash criptográfico <strong>SHA-256 con salt aleatorio</strong> en almacenamiento local y nunca se sincroniza ni se transmite.
+          </li>
+        </ul>
+
+        <h2>3. Permisos solicitados</h2>
+        <ul>
+          <li>
+            <strong><code>storage</code>:</strong> necesario exclusivamente para guardar tus plantillas, textos rápidos, configuración local y memoria opcional dentro de tu navegador.
+          </li>
+          <li>
+            <strong>Acceso al sitio de ficha clínica configurado:</strong> limitado estrictamente a la pantalla de atención clínica donde el usuario activa la herramienta, para leer y rellenar los campos del formulario cuando el usuario hace clic en una plantilla o texto rápido.
+          </li>
+        </ul>
+
+        <h2>4. Packs de Plantillas (.json) compartidos</h2>
+        <p>
+          Al exportar un Pack de Plantillas desde FichaAgil o al descargar uno desde el Repositorio web, el archivo <code>.json</code> contiene exclusivamente definiciones genéricas de plantillas y textos rápidos. El exportador excluye técnicamente cualquier dato de pacientes, historiales o PIN.
+        </p>
+
+        <h2>5. Ausencia de analítica, publicidad y servidores de terceros</h2>
+        <p>
+          FichaAgil no incluye rastreadores, publicidad, cookies de terceros ni telemetría. Los datos de los usuarios no se transfieren, venden ni comparten con terceros bajo ninguna circunstancia.
+        </p>
+
+        <h2>6. Independencia institucional</h2>
+        <p>
+          FichaAgil es un proyecto independiente desarrollado para apoyar el trabajo diario de profesionales de salud. No está afiliada, patrocinada ni respaldada oficialmente por RAS Valdivia ni por ningún Servicio de Salud o entidad gubernamental.
+        </p>
+
+        <h2>7. Control del usuario y eliminación de datos</h2>
+        <p>
+          Puedes eliminar pacientes individuales desde la pestaña <strong>Usuarios</strong>, desactivar la memoria local en <strong>Config</strong>, restablecer por completo todo el almacenamiento o desinstalar la extensión en cualquier momento.
+        </p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>FichaAgil</strong> · Herramienta gratuita e independiente para profesionales APS.
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Inicio</a>
+        <a href="index.html#tutorial">Tutorial</a>
+        <a href="index.html#repositorio">Repositorio de Packs</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
