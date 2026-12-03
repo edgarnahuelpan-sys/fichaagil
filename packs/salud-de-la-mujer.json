@@ -1,0 +1,198 @@
+{
+  "format": "fichaagil_template_pack_v2",
+  "packName": "Salud de la Mujer",
+  "exportedAt": "2026-12-03T13:54:37.678Z",
+  "templates": [
+    {
+      "id": "tpl_mat_ing_prenatal",
+      "name": "Ingreso Prenatal",
+      "subtitle": "Primera atención",
+      "category": "Salud de la Mujer",
+      "color": "teal",
+      "updatesPatientMemory": true,
+      "countAsSession": false,
+      "rules": {
+        "hipotesis": {
+          "mode": "fixed",
+          "fixedValue": "Supervisión de embarazo normal"
+        },
+        "diagnosticos": {
+          "mode": "fixed",
+          "fixedList": [
+            {
+              "codigo": "Z340",
+              "diagnostico_id": "",
+              "glosa": ""
+            }
+          ]
+        },
+        "procedimientos": {
+          "mode": "none",
+          "fixedList": [],
+          "excludeCodes": []
+        },
+        "observaciones": {
+          "mode": "fixed",
+          "fixedValue": "Se entrega agenda de salud de la mujer y educación sobre signos de alarma del primer trimestre."
+        },
+        "examenesCompl": {
+          "mode": "fixed",
+          "fixedValue": "Se solicitan exámenes de ingreso prenatal: hemograma, grupo/Rh, glicemia, VDRL, VIH, HBsAg, orina completa, urocultivo y ecografía obstétrica."
+        },
+        "anamnesis": {
+          "mode": "fixed",
+          "fixedValue": "Usuaria acude a ingreso de control prenatal. FUR: __/__/____ · EG: ___ semanas."
+        },
+        "examenFisico": {
+          "mode": "fixed",
+          "fixedValue": "PA: ___/___ mmHg | Peso: ___ kg | Talla: ___ m | IMC: ___ | Estado nutricional: ___."
+        },
+        "tratamiento": {
+          "mode": "fixed",
+          "fixedValue": "Suplementación según norma ministerial, educación en alimentación saludable y citación a próximo control prenatal."
+        },
+        "actividad": {
+          "enabled": false,
+          "tipoId": "",
+          "tipoText": "",
+          "actividadId": "",
+          "actividadText": "",
+          "subactividadId": "",
+          "subactividadText": ""
+        },
+        "actividades": [],
+        "accionATomar": {
+          "enabled": true,
+          "accionId": "12",
+          "accionText": "CONTROL DE PROGRAMA"
+        }
+      }
+    },
+    {
+      "id": "tpl_mat_ctrl_prenatal",
+      "name": "Control Prenatal",
+      "subtitle": "Seguimiento",
+      "category": "Salud de la Mujer",
+      "color": "teal",
+      "updatesPatientMemory": true,
+      "countAsSession": false,
+      "rules": {
+        "hipotesis": {
+          "mode": "inherit_patient",
+          "fixedValue": ""
+        },
+        "diagnosticos": {
+          "mode": "inherit_patient",
+          "fixedList": []
+        },
+        "procedimientos": {
+          "mode": "none",
+          "fixedList": [],
+          "excludeCodes": []
+        },
+        "observaciones": {
+          "mode": "none",
+          "fixedValue": ""
+        },
+        "examenesCompl": {
+          "mode": "none",
+          "fixedValue": ""
+        },
+        "anamnesis": {
+          "mode": "fixed",
+          "fixedValue": "Usuaria asiste a control prenatal. Movimientos fetales presentes, sin pérdidas ni síntomas de alarma."
+        },
+        "examenFisico": {
+          "mode": "fixed",
+          "fixedValue": "PA: ___/___ mmHg | Peso: ___ kg | AU: ___ cm | LCF: ___ lpm | Presentación: ___."
+        },
+        "tratamiento": {
+          "mode": "fixed",
+          "fixedValue": "Se revisan exámenes, se refuerzan signos de alarma obstétricos y se acuerda próximo control."
+        },
+        "actividad": {
+          "enabled": false,
+          "tipoId": "",
+          "tipoText": "",
+          "actividadId": "",
+          "actividadText": "",
+          "subactividadId": "",
+          "subactividadText": ""
+        },
+        "actividades": [],
+        "accionATomar": {
+          "enabled": true,
+          "accionId": "12",
+          "accionText": "CONTROL DE PROGRAMA"
+        }
+      }
+    },
+    {
+      "id": "tpl_mat_gine_pap",
+      "name": "Control Gine / PAP",
+      "subtitle": "Preventivo puntual",
+      "category": "Salud de la Mujer",
+      "color": "indigo",
+      "updatesPatientMemory": false,
+      "countAsSession": false,
+      "rules": {
+        "hipotesis": {
+          "mode": "none",
+          "fixedValue": ""
+        },
+        "diagnosticos": {
+          "mode": "none",
+          "fixedList": []
+        },
+        "procedimientos": {
+          "mode": "none",
+          "fixedList": [],
+          "excludeCodes": []
+        },
+        "observaciones": {
+          "mode": "fixed",
+          "fixedValue": "Toma de muestra citológica cervical (PAP) sin incidentes. Muestra rotulada y enviada a laboratorio."
+        },
+        "examenesCompl": {
+          "mode": "none",
+          "fixedValue": ""
+        },
+        "anamnesis": {
+          "mode": "fixed",
+          "fixedValue": "Usuaria asiste a control ginecológico preventivo / toma de PAP."
+        },
+        "examenFisico": {
+          "mode": "none",
+          "fixedValue": ""
+        },
+        "tratamiento": {
+          "mode": "fixed",
+          "fixedValue": "Se informa plazo y modalidad de entrega de resultados. Consejería en salud sexual y reproductiva."
+        },
+        "actividad": {
+          "enabled": false,
+          "tipoId": "",
+          "tipoText": "",
+          "actividadId": "",
+          "actividadText": "",
+          "subactividadId": "",
+          "subactividadText": ""
+        },
+        "actividades": [],
+        "accionATomar": {
+          "enabled": true,
+          "accionId": "12",
+          "accionText": "CONTROL DE PROGRAMA"
+        }
+      }
+    }
+  ],
+  "snippets": [
+    {
+      "id": "snip_mat_alarma",
+      "title": "Signos de alarma obstétricos",
+      "targetId": "tratamiento_aps",
+      "text": "Se educa en signos de alarma obstétricos: sangrado vaginal, pérdida de líquido, contracciones frecuentes, cefalea intensa, fotopsias o disminución de movimientos fetales."
+    }
+  ]
+}

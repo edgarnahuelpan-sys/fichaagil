@@ -1,0 +1,197 @@
+{
+  "format": "fichaagil_template_pack_v2",
+  "packName": "Atenciones puntuales",
+  "exportedAt": "2026-12-03T13:54:37.678Z",
+  "templates": [
+    {
+      "id": "tpl_punt_credencial",
+      "name": "Credencial Discap.",
+      "subtitle": "Puntual (Z736)",
+      "category": "Atenciones puntuales",
+      "color": "indigo",
+      "updatesPatientMemory": false,
+      "countAsSession": false,
+      "rules": {
+        "hipotesis": {
+          "mode": "fixed",
+          "fixedValue": "Trámite credencial de discapacidad"
+        },
+        "diagnosticos": {
+          "mode": "fixed",
+          "fixedList": [
+            {
+              "codigo": "Z736",
+              "diagnostico_id": "",
+              "glosa": ""
+            }
+          ]
+        },
+        "procedimientos": {
+          "mode": "none",
+          "fixedList": [],
+          "excludeCodes": []
+        },
+        "observaciones": {
+          "mode": "none",
+          "fixedValue": ""
+        },
+        "examenesCompl": {
+          "mode": "none",
+          "fixedValue": ""
+        },
+        "anamnesis": {
+          "mode": "fixed",
+          "fixedValue": "Usuario asiste para trámite de credencial de discapacidad."
+        },
+        "examenFisico": {
+          "mode": "none",
+          "fixedValue": ""
+        },
+        "tratamiento": {
+          "mode": "fixed",
+          "fixedValue": "Se realiza orientación y entrega de documentación requerida para trámite de credencial de discapacidad."
+        },
+        "actividad": {
+          "enabled": false,
+          "tipoId": "",
+          "tipoText": "",
+          "actividadId": "",
+          "actividadText": "",
+          "subactividadId": "",
+          "subactividadText": ""
+        },
+        "actividades": [],
+        "accionATomar": {
+          "enabled": true,
+          "accionId": "8",
+          "accionText": "ALTA PROFESIONAL NO MEDICO"
+        }
+      }
+    },
+    {
+      "id": "tpl_punt_ivadec",
+      "name": "Aplicación IVADEC",
+      "subtitle": "Puntual (Z736)",
+      "category": "Atenciones puntuales",
+      "color": "indigo",
+      "updatesPatientMemory": false,
+      "countAsSession": false,
+      "rules": {
+        "hipotesis": {
+          "mode": "fixed",
+          "fixedValue": "Aplicación IVADEC"
+        },
+        "diagnosticos": {
+          "mode": "fixed",
+          "fixedList": [
+            {
+              "codigo": "Z736",
+              "diagnostico_id": "",
+              "glosa": ""
+            }
+          ]
+        },
+        "procedimientos": {
+          "mode": "none",
+          "fixedList": [],
+          "excludeCodes": []
+        },
+        "observaciones": {
+          "mode": "none",
+          "fixedValue": ""
+        },
+        "examenesCompl": {
+          "mode": "none",
+          "fixedValue": ""
+        },
+        "anamnesis": {
+          "mode": "fixed",
+          "fixedValue": "Se aplica instrumento de valoración de desempeño en comunidad (IVADEC) para trámite de credencial de discapacidad."
+        },
+        "examenFisico": {
+          "mode": "none",
+          "fixedValue": ""
+        },
+        "tratamiento": {
+          "mode": "fixed",
+          "fixedValue": "Se realiza aplicación completa de IVADEC y se registra documentación correspondiente para envío a COMPIN."
+        },
+        "actividad": {
+          "enabled": false,
+          "tipoId": "",
+          "tipoText": "",
+          "actividadId": "",
+          "actividadText": "",
+          "subactividadId": "",
+          "subactividadText": ""
+        },
+        "actividades": [],
+        "accionATomar": {
+          "enabled": true,
+          "accionId": "8",
+          "accionText": "ALTA PROFESIONAL NO MEDICO"
+        }
+      }
+    },
+    {
+      "id": "tpl_punt_proc_rapido",
+      "name": "Procedimiento Rápido",
+      "subtitle": "Base personalizable",
+      "category": "Atenciones puntuales",
+      "color": "amber",
+      "updatesPatientMemory": false,
+      "countAsSession": false,
+      "rules": {
+        "hipotesis": {
+          "mode": "none",
+          "fixedValue": ""
+        },
+        "diagnosticos": {
+          "mode": "none",
+          "fixedList": []
+        },
+        "procedimientos": {
+          "mode": "none",
+          "fixedList": [],
+          "excludeCodes": []
+        },
+        "observaciones": {
+          "mode": "fixed",
+          "fixedValue": "Procedimiento realizado sin incidentes, paciente tolera adecuadamente."
+        },
+        "examenesCompl": {
+          "mode": "none",
+          "fixedValue": ""
+        },
+        "anamnesis": {
+          "mode": "none",
+          "fixedValue": ""
+        },
+        "examenFisico": {
+          "mode": "none",
+          "fixedValue": ""
+        },
+        "tratamiento": {
+          "mode": "fixed",
+          "fixedValue": "Indicaciones posteriores entregadas por escrito. Consultar ante signos de alarma."
+        },
+        "actividad": {
+          "enabled": false,
+          "tipoId": "",
+          "tipoText": "",
+          "actividadId": "",
+          "actividadText": "",
+          "subactividadId": "",
+          "subactividadText": ""
+        },
+        "actividades": [],
+        "accionATomar": {
+          "enabled": true,
+          "accionId": "8",
+          "accionText": "ALTA PROFESIONAL NO MEDICO"
+        }
+      }
+    }
+  ],
+  "snippets": []
+}

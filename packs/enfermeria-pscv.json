@@ -1,0 +1,204 @@
+{
+  "format": "fichaagil_template_pack_v2",
+  "packName": "Enfermería / Crónicos (PSCV)",
+  "exportedAt": "2026-12-03T13:54:37.678Z",
+  "templates": [
+    {
+      "id": "tpl_enf_pscv",
+      "name": "Control PSCV",
+      "subtitle": "Hereda CIE-10",
+      "category": "Enfermería PSCV",
+      "color": "teal",
+      "updatesPatientMemory": true,
+      "countAsSession": false,
+      "rules": {
+        "hipotesis": {
+          "mode": "inherit_patient",
+          "fixedValue": ""
+        },
+        "diagnosticos": {
+          "mode": "inherit_patient",
+          "fixedList": []
+        },
+        "procedimientos": {
+          "mode": "none",
+          "fixedList": [],
+          "excludeCodes": []
+        },
+        "observaciones": {
+          "mode": "none",
+          "fixedValue": ""
+        },
+        "examenesCompl": {
+          "mode": "fixed",
+          "fixedValue": "Se revisan/solicitan exámenes de control PSCV según vigencia (perfil lipídico, glicemia/HbA1c, creatinina/VFG, RAC)."
+        },
+        "anamnesis": {
+          "mode": "fixed",
+          "fixedValue": "Asiste a control de Programa de Salud Cardiovascular (PSCV). Refiere adherencia a tratamiento farmacológico y medidas no farmacológicas."
+        },
+        "examenFisico": {
+          "mode": "fixed",
+          "fixedValue": "PA: ___/___ mmHg | FC: ___ lpm | Peso: ___ kg | Talla: ___ m | IMC: ___ | CC: ___ cm | Evaluación pie diabético: ___."
+        },
+        "tratamiento": {
+          "mode": "fixed",
+          "fixedValue": "Se educa en alimentación saludable, actividad física y adherencia farmacológica. Se acuerda próximo control."
+        },
+        "actividad": {
+          "enabled": false,
+          "tipoId": "",
+          "tipoText": "",
+          "actividadId": "",
+          "actividadText": "",
+          "subactividadId": "",
+          "subactividadText": ""
+        },
+        "actividades": [],
+        "accionATomar": {
+          "enabled": true,
+          "accionId": "12",
+          "accionText": "CONTROL DE PROGRAMA"
+        }
+      }
+    },
+    {
+      "id": "tpl_enf_empam",
+      "name": "EMPAM / EMPA",
+      "subtitle": "Preventivo puntual",
+      "category": "Enfermería PSCV",
+      "color": "indigo",
+      "updatesPatientMemory": false,
+      "countAsSession": false,
+      "rules": {
+        "hipotesis": {
+          "mode": "fixed",
+          "fixedValue": "Examen de medicina preventiva"
+        },
+        "diagnosticos": {
+          "mode": "fixed",
+          "fixedList": [
+            {
+              "codigo": "Z000",
+              "diagnostico_id": "",
+              "glosa": ""
+            }
+          ]
+        },
+        "procedimientos": {
+          "mode": "none",
+          "fixedList": [],
+          "excludeCodes": []
+        },
+        "observaciones": {
+          "mode": "none",
+          "fixedValue": ""
+        },
+        "examenesCompl": {
+          "mode": "none",
+          "fixedValue": ""
+        },
+        "anamnesis": {
+          "mode": "fixed",
+          "fixedValue": "Usuario asiste para realización de Examen de Medicina Preventiva (EMPA/EMPAM)."
+        },
+        "examenFisico": {
+          "mode": "none",
+          "fixedValue": ""
+        },
+        "tratamiento": {
+          "mode": "fixed",
+          "fixedValue": "Se aplican pautas preventivas correspondientes, consejería breve y entrega de indicaciones."
+        },
+        "actividad": {
+          "enabled": false,
+          "tipoId": "",
+          "tipoText": "",
+          "actividadId": "",
+          "actividadText": "",
+          "subactividadId": "",
+          "subactividadText": ""
+        },
+        "actividades": [],
+        "accionATomar": {
+          "enabled": true,
+          "accionId": "15",
+          "accionText": "CONTROL INTEGRAL"
+        }
+      }
+    },
+    {
+      "id": "tpl_enf_curacion",
+      "name": "Curación / Proc.",
+      "subtitle": "Procedimiento",
+      "category": "Enfermería PSCV",
+      "color": "amber",
+      "updatesPatientMemory": false,
+      "countAsSession": false,
+      "rules": {
+        "hipotesis": {
+          "mode": "none",
+          "fixedValue": ""
+        },
+        "diagnosticos": {
+          "mode": "none",
+          "fixedList": []
+        },
+        "procedimientos": {
+          "mode": "none",
+          "fixedList": [],
+          "excludeCodes": []
+        },
+        "observaciones": {
+          "mode": "fixed",
+          "fixedValue": "Se realiza curación con técnica aséptica, lavado con suero fisiológico y cobertura según evolución."
+        },
+        "examenesCompl": {
+          "mode": "none",
+          "fixedValue": ""
+        },
+        "anamnesis": {
+          "mode": "fixed",
+          "fixedValue": "Asiste a curación programada. Sin signos sistémicos de infección."
+        },
+        "examenFisico": {
+          "mode": "none",
+          "fixedValue": ""
+        },
+        "tratamiento": {
+          "mode": "fixed",
+          "fixedValue": "Mantener apósito limpio y seco. Consultar ante signos de alarma (eritema, calor local, secreción purulenta o fiebre)."
+        },
+        "actividad": {
+          "enabled": false,
+          "tipoId": "",
+          "tipoText": "",
+          "actividadId": "",
+          "actividadText": "",
+          "subactividadId": "",
+          "subactividadText": ""
+        },
+        "actividades": [],
+        "accionATomar": {
+          "enabled": true,
+          "accionId": "18",
+          "accionText": "EN TRATAMIENTO MISMO PROFESIONAL"
+        }
+      }
+    }
+  ],
+  "snippets": [
+    {
+      "id": "snip_enf_pie",
+      "title": "Pie diabético sin lesiones",
+      "targetId": "examen_fisico_aps",
+      "text": "Evaluación de pies: piel indemne, pulsos pedios presentes bilaterales, sensibilidad conservada al monofilamento, sin lesiones activas."
+    },
+    {
+      "id": "snip_enf_alarma",
+      "title": "Signos de alarma",
+      "targetId": "tratamiento_aps",
+      "text": "Se indican signos de alarma y se refuerza consulta oportuna en SAPU/CESFAM en caso de descompensación."
+    }
+  ]
+}

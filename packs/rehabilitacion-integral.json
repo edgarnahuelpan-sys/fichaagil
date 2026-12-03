@@ -1,0 +1,471 @@
+{
+  "format": "fichaagil_template_pack_v2",
+  "packName": "Rehabilitación Integral",
+  "exportedAt": "2026-12-03T13:54:37.678Z",
+  "templates": [
+    {
+      "id": "tpl_rehab_sesion",
+      "name": "Sesión",
+      "subtitle": "Repite usuario",
+      "category": "Rehabilitación",
+      "color": "teal",
+      "updatesPatientMemory": true,
+      "countAsSession": true,
+      "rules": {
+        "hipotesis": {
+          "mode": "inherit_patient",
+          "fixedValue": ""
+        },
+        "diagnosticos": {
+          "mode": "inherit_patient",
+          "fixedList": []
+        },
+        "procedimientos": {
+          "mode": "inherit_patient",
+          "fixedList": [],
+          "excludeCodes": [
+            "0601001"
+          ]
+        },
+        "observaciones": {
+          "mode": "none",
+          "fixedValue": ""
+        },
+        "examenesCompl": {
+          "mode": "none",
+          "fixedValue": ""
+        },
+        "anamnesis": {
+          "mode": "none",
+          "fixedValue": ""
+        },
+        "examenFisico": {
+          "mode": "none",
+          "fixedValue": ""
+        },
+        "tratamiento": {
+          "mode": "inherit_patient",
+          "fixedValue": ""
+        },
+        "actividad": {
+          "enabled": true,
+          "tipoId": "41",
+          "tipoText": "SESIONES",
+          "actividadId": "",
+          "actividadText": "SESIONES DE REHABILITACION",
+          "subactividadId": "",
+          "subactividadText": "SESION DE REHABILITACION INDIVIDUAL"
+        },
+        "actividades": [
+          {
+            "tipoId": "41",
+            "tipoText": "SESIONES",
+            "actividadId": "",
+            "actividadText": "SESIONES DE REHABILITACION",
+            "subactividadId": "",
+            "subactividadText": "SESION DE REHABILITACION INDIVIDUAL"
+          }
+        ],
+        "accionATomar": {
+          "enabled": true,
+          "accionId": "18",
+          "accionText": "EN TRATAMIENTO MISMO PROFESIONAL"
+        }
+      }
+    },
+    {
+      "id": "tpl_rehab_ingreso",
+      "name": "Ingreso",
+      "subtitle": "PTI + 0601001",
+      "category": "Rehabilitación",
+      "color": "teal",
+      "updatesPatientMemory": true,
+      "countAsSession": false,
+      "rules": {
+        "hipotesis": {
+          "mode": "none",
+          "fixedValue": ""
+        },
+        "diagnosticos": {
+          "mode": "none",
+          "fixedList": []
+        },
+        "procedimientos": {
+          "mode": "fixed",
+          "fixedList": [
+            {
+              "codigo": "0601001",
+              "prest_agrup_id": "",
+              "glosa": ""
+            }
+          ],
+          "excludeCodes": []
+        },
+        "observaciones": {
+          "mode": "none",
+          "fixedValue": ""
+        },
+        "examenesCompl": {
+          "mode": "none",
+          "fixedValue": ""
+        },
+        "anamnesis": {
+          "mode": "none",
+          "fixedValue": ""
+        },
+        "examenFisico": {
+          "mode": "none",
+          "fixedValue": ""
+        },
+        "tratamiento": {
+          "mode": "fixed",
+          "fixedValue": "Se realiza ingreso a Sala de Rehabilitación Integral. Se acuerda Plan de Tratamiento Integral (PTI), objetivos funcionales y frecuencia de sesiones."
+        },
+        "actividad": {
+          "enabled": true,
+          "tipoId": "23",
+          "tipoText": "INGRESO",
+          "actividadId": "",
+          "actividadText": "INGRESO",
+          "subactividadId": "",
+          "subactividadText": "INGRESO INTEGRAL"
+        },
+        "actividades": [
+          {
+            "tipoId": "23",
+            "tipoText": "INGRESO",
+            "actividadId": "",
+            "actividadText": "INGRESO",
+            "subactividadId": "",
+            "subactividadText": "INGRESO INTEGRAL"
+          }
+        ],
+        "accionATomar": {
+          "enabled": true,
+          "accionId": "18",
+          "accionText": "EN TRATAMIENTO MISMO PROFESIONAL"
+        }
+      }
+    },
+    {
+      "id": "tpl_rehab_ingreso_sesion",
+      "name": "Ingreso + Sesión",
+      "subtitle": "2 actividades juntas",
+      "category": "Rehabilitación",
+      "color": "teal",
+      "updatesPatientMemory": true,
+      "countAsSession": true,
+      "rules": {
+        "hipotesis": {
+          "mode": "none",
+          "fixedValue": ""
+        },
+        "diagnosticos": {
+          "mode": "none",
+          "fixedList": []
+        },
+        "procedimientos": {
+          "mode": "fixed",
+          "fixedList": [
+            {
+              "codigo": "0601001",
+              "prest_agrup_id": "",
+              "glosa": ""
+            }
+          ],
+          "excludeCodes": []
+        },
+        "observaciones": {
+          "mode": "none",
+          "fixedValue": ""
+        },
+        "examenesCompl": {
+          "mode": "none",
+          "fixedValue": ""
+        },
+        "anamnesis": {
+          "mode": "none",
+          "fixedValue": ""
+        },
+        "examenFisico": {
+          "mode": "none",
+          "fixedValue": ""
+        },
+        "tratamiento": {
+          "mode": "fixed",
+          "fixedValue": "Se realiza ingreso a Sala de Rehabilitación Integral con acuerdo de PTI e inicio inmediato de primera sesión terapéutica."
+        },
+        "actividad": {
+          "enabled": true,
+          "tipoId": "23",
+          "tipoText": "INGRESO",
+          "actividadId": "",
+          "actividadText": "INGRESO",
+          "subactividadId": "",
+          "subactividadText": "INGRESO INTEGRAL"
+        },
+        "actividades": [
+          {
+            "tipoId": "23",
+            "tipoText": "INGRESO",
+            "actividadId": "",
+            "actividadText": "INGRESO",
+            "subactividadId": "",
+            "subactividadText": "INGRESO INTEGRAL"
+          },
+          {
+            "tipoId": "41",
+            "tipoText": "SESIONES",
+            "actividadId": "",
+            "actividadText": "SESIONES DE REHABILITACION",
+            "subactividadId": "",
+            "subactividadText": "SESION DE REHABILITACION INDIVIDUAL"
+          }
+        ],
+        "accionATomar": {
+          "enabled": true,
+          "accionId": "18",
+          "accionText": "EN TRATAMIENTO MISMO PROFESIONAL"
+        }
+      }
+    },
+    {
+      "id": "tpl_rehab_consulta",
+      "name": "Consulta",
+      "subtitle": "Control / Reeval.",
+      "category": "Rehabilitación",
+      "color": "slate",
+      "updatesPatientMemory": true,
+      "countAsSession": false,
+      "rules": {
+        "hipotesis": {
+          "mode": "inherit_patient",
+          "fixedValue": ""
+        },
+        "diagnosticos": {
+          "mode": "inherit_patient",
+          "fixedList": []
+        },
+        "procedimientos": {
+          "mode": "none",
+          "fixedList": [],
+          "excludeCodes": []
+        },
+        "observaciones": {
+          "mode": "none",
+          "fixedValue": ""
+        },
+        "examenesCompl": {
+          "mode": "none",
+          "fixedValue": ""
+        },
+        "anamnesis": {
+          "mode": "none",
+          "fixedValue": ""
+        },
+        "examenFisico": {
+          "mode": "none",
+          "fixedValue": ""
+        },
+        "tratamiento": {
+          "mode": "none",
+          "fixedValue": ""
+        },
+        "actividad": {
+          "enabled": true,
+          "tipoId": "7",
+          "tipoText": "CONSULTA",
+          "actividadId": "",
+          "actividadText": "CONSULTA",
+          "subactividadId": "",
+          "subactividadText": "CONSULTA DE REHABILITACION"
+        },
+        "actividades": [
+          {
+            "tipoId": "7",
+            "tipoText": "CONSULTA",
+            "actividadId": "",
+            "actividadText": "CONSULTA",
+            "subactividadId": "",
+            "subactividadText": "CONSULTA DE REHABILITACION"
+          }
+        ],
+        "accionATomar": {
+          "enabled": true,
+          "accionId": "18",
+          "accionText": "EN TRATAMIENTO MISMO PROFESIONAL"
+        }
+      }
+    },
+    {
+      "id": "tpl_rehab_credencial",
+      "name": "Credencial Discap.",
+      "subtitle": "Puntual (Z736)",
+      "category": "Rehabilitación",
+      "color": "indigo",
+      "updatesPatientMemory": false,
+      "countAsSession": false,
+      "rules": {
+        "hipotesis": {
+          "mode": "fixed",
+          "fixedValue": "Trámite credencial de discapacidad"
+        },
+        "diagnosticos": {
+          "mode": "fixed",
+          "fixedList": [
+            {
+              "codigo": "Z736",
+              "diagnostico_id": "",
+              "glosa": ""
+            }
+          ]
+        },
+        "procedimientos": {
+          "mode": "none",
+          "fixedList": [],
+          "excludeCodes": []
+        },
+        "observaciones": {
+          "mode": "none",
+          "fixedValue": ""
+        },
+        "examenesCompl": {
+          "mode": "none",
+          "fixedValue": ""
+        },
+        "anamnesis": {
+          "mode": "fixed",
+          "fixedValue": "Usuario asiste para trámite de credencial de discapacidad."
+        },
+        "examenFisico": {
+          "mode": "none",
+          "fixedValue": ""
+        },
+        "tratamiento": {
+          "mode": "fixed",
+          "fixedValue": "Se realiza orientación y entrega de documentación requerida para trámite de credencial de discapacidad."
+        },
+        "actividad": {
+          "enabled": true,
+          "tipoId": "7",
+          "tipoText": "CONSULTA",
+          "actividadId": "",
+          "actividadText": "CONSULTA",
+          "subactividadId": "",
+          "subactividadText": "CONSULTA DE REHABILITACION"
+        },
+        "actividades": [
+          {
+            "tipoId": "7",
+            "tipoText": "CONSULTA",
+            "actividadId": "",
+            "actividadText": "CONSULTA",
+            "subactividadId": "",
+            "subactividadText": "CONSULTA DE REHABILITACION"
+          }
+        ],
+        "accionATomar": {
+          "enabled": true,
+          "accionId": "8",
+          "accionText": "ALTA PROFESIONAL NO MEDICO"
+        }
+      }
+    },
+    {
+      "id": "tpl_rehab_ivadec",
+      "name": "Aplicación IVADEC",
+      "subtitle": "Puntual (Z736)",
+      "category": "Rehabilitación",
+      "color": "indigo",
+      "updatesPatientMemory": false,
+      "countAsSession": false,
+      "rules": {
+        "hipotesis": {
+          "mode": "fixed",
+          "fixedValue": "Aplicación IVADEC"
+        },
+        "diagnosticos": {
+          "mode": "fixed",
+          "fixedList": [
+            {
+              "codigo": "Z736",
+              "diagnostico_id": "",
+              "glosa": ""
+            }
+          ]
+        },
+        "procedimientos": {
+          "mode": "none",
+          "fixedList": [],
+          "excludeCodes": []
+        },
+        "observaciones": {
+          "mode": "none",
+          "fixedValue": ""
+        },
+        "examenesCompl": {
+          "mode": "none",
+          "fixedValue": ""
+        },
+        "anamnesis": {
+          "mode": "fixed",
+          "fixedValue": "Se aplica instrumento de valoración de desempeño en comunidad (IVADEC) para trámite de credencial de discapacidad."
+        },
+        "examenFisico": {
+          "mode": "none",
+          "fixedValue": ""
+        },
+        "tratamiento": {
+          "mode": "fixed",
+          "fixedValue": "Se realiza aplicación completa de IVADEC y se registra documentación correspondiente para envío a COMPIN."
+        },
+        "actividad": {
+          "enabled": true,
+          "tipoId": "7",
+          "tipoText": "CONSULTA",
+          "actividadId": "",
+          "actividadText": "CONSULTA",
+          "subactividadId": "",
+          "subactividadText": "CONSULTA DE REHABILITACION"
+        },
+        "actividades": [
+          {
+            "tipoId": "7",
+            "tipoText": "CONSULTA",
+            "actividadId": "",
+            "actividadText": "CONSULTA",
+            "subactividadId": "",
+            "subactividadText": "CONSULTA DE REHABILITACION"
+          }
+        ],
+        "accionATomar": {
+          "enabled": true,
+          "accionId": "8",
+          "accionText": "ALTA PROFESIONAL NO MEDICO"
+        }
+      }
+    }
+  ],
+  "snippets": [
+    {
+      "id": "snip_rehab_tol",
+      "title": "Buena tolerancia",
+      "targetId": "anamnesis_aps",
+      "text": "Usuario refiere buena tolerancia a la sesión anterior, sin dolor residual posterior al ejercicio."
+    },
+    {
+      "id": "snip_rehab_pauta",
+      "title": "Pauta domiciliaria",
+      "targetId": "tratamiento_aps",
+      "text": "Se refuerza pauta de ejercicios domiciliarios y medidas de protección articular. Próxima sesión según agenda."
+    }
+  ],
+  "config": {
+    "excludedRepeatFonasa": [
+      "0601001"
+    ],
+    "frequentFonasa": [
+      "0601001"
+    ]
+  }
+}
