@@ -1,29 +1,26 @@
 {
   "format": "fichaagil_template_pack_v2",
   "packName": "Enfermería / Crónicos (PSCV)",
-  "exportedAt": "2026-12-03T13:54:37.678Z",
+  "exportedAt": "2026-12-06T15:00:00.000Z",
   "templates": [
     {
       "id": "tpl_enf_pscv",
       "name": "Control PSCV",
-      "subtitle": "Hereda CIE-10",
+      "subtitle": "Plantilla base",
       "category": "Enfermería PSCV",
       "color": "teal",
-      "updatesPatientMemory": true,
-      "countAsSession": false,
       "rules": {
         "hipotesis": {
-          "mode": "inherit_patient",
+          "mode": "none",
           "fixedValue": ""
         },
         "diagnosticos": {
-          "mode": "inherit_patient",
+          "mode": "none",
           "fixedList": []
         },
         "procedimientos": {
           "mode": "none",
-          "fixedList": [],
-          "excludeCodes": []
+          "fixedList": []
         },
         "observaciones": {
           "mode": "none",
@@ -65,11 +62,9 @@
     {
       "id": "tpl_enf_empam",
       "name": "EMPAM / EMPA",
-      "subtitle": "Preventivo puntual",
+      "subtitle": "Preventivo",
       "category": "Enfermería PSCV",
       "color": "indigo",
-      "updatesPatientMemory": false,
-      "countAsSession": false,
       "rules": {
         "hipotesis": {
           "mode": "fixed",
@@ -87,8 +82,7 @@
         },
         "procedimientos": {
           "mode": "none",
-          "fixedList": [],
-          "excludeCodes": []
+          "fixedList": []
         },
         "observaciones": {
           "mode": "none",
@@ -133,8 +127,6 @@
       "subtitle": "Procedimiento",
       "category": "Enfermería PSCV",
       "color": "amber",
-      "updatesPatientMemory": false,
-      "countAsSession": false,
       "rules": {
         "hipotesis": {
           "mode": "none",
@@ -146,8 +138,7 @@
         },
         "procedimientos": {
           "mode": "none",
-          "fixedList": [],
-          "excludeCodes": []
+          "fixedList": []
         },
         "observaciones": {
           "mode": "fixed",

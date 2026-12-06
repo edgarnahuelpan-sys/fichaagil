@@ -1,31 +1,26 @@
 {
   "format": "fichaagil_template_pack_v2",
   "packName": "Rehabilitación Integral",
-  "exportedAt": "2026-12-03T13:54:37.678Z",
+  "exportedAt": "2026-12-06T15:00:00.000Z",
   "templates": [
     {
       "id": "tpl_rehab_sesion",
       "name": "Sesión",
-      "subtitle": "Repite usuario",
+      "subtitle": "Plantilla base",
       "category": "Rehabilitación",
       "color": "teal",
-      "updatesPatientMemory": true,
-      "countAsSession": true,
       "rules": {
         "hipotesis": {
-          "mode": "inherit_patient",
+          "mode": "none",
           "fixedValue": ""
         },
         "diagnosticos": {
-          "mode": "inherit_patient",
+          "mode": "none",
           "fixedList": []
         },
         "procedimientos": {
-          "mode": "inherit_patient",
-          "fixedList": [],
-          "excludeCodes": [
-            "0601001"
-          ]
+          "mode": "none",
+          "fixedList": []
         },
         "observaciones": {
           "mode": "none",
@@ -44,7 +39,7 @@
           "fixedValue": ""
         },
         "tratamiento": {
-          "mode": "inherit_patient",
+          "mode": "none",
           "fixedValue": ""
         },
         "actividad": {
@@ -79,8 +74,6 @@
       "subtitle": "PTI + 0601001",
       "category": "Rehabilitación",
       "color": "teal",
-      "updatesPatientMemory": true,
-      "countAsSession": false,
       "rules": {
         "hipotesis": {
           "mode": "none",
@@ -98,8 +91,7 @@
               "prest_agrup_id": "",
               "glosa": ""
             }
-          ],
-          "excludeCodes": []
+          ]
         },
         "observaciones": {
           "mode": "none",
@@ -153,8 +145,6 @@
       "subtitle": "2 actividades juntas",
       "category": "Rehabilitación",
       "color": "teal",
-      "updatesPatientMemory": true,
-      "countAsSession": true,
       "rules": {
         "hipotesis": {
           "mode": "none",
@@ -172,8 +162,7 @@
               "prest_agrup_id": "",
               "glosa": ""
             }
-          ],
-          "excludeCodes": []
+          ]
         },
         "observaciones": {
           "mode": "none",
@@ -235,21 +224,18 @@
       "subtitle": "Control / Reeval.",
       "category": "Rehabilitación",
       "color": "slate",
-      "updatesPatientMemory": true,
-      "countAsSession": false,
       "rules": {
         "hipotesis": {
-          "mode": "inherit_patient",
+          "mode": "none",
           "fixedValue": ""
         },
         "diagnosticos": {
-          "mode": "inherit_patient",
+          "mode": "none",
           "fixedList": []
         },
         "procedimientos": {
           "mode": "none",
-          "fixedList": [],
-          "excludeCodes": []
+          "fixedList": []
         },
         "observaciones": {
           "mode": "none",
@@ -300,11 +286,9 @@
     {
       "id": "tpl_rehab_credencial",
       "name": "Credencial Discap.",
-      "subtitle": "Puntual (Z736)",
+      "subtitle": "Certificación (Z736)",
       "category": "Rehabilitación",
       "color": "indigo",
-      "updatesPatientMemory": false,
-      "countAsSession": false,
       "rules": {
         "hipotesis": {
           "mode": "fixed",
@@ -322,8 +306,7 @@
         },
         "procedimientos": {
           "mode": "none",
-          "fixedList": [],
-          "excludeCodes": []
+          "fixedList": []
         },
         "observaciones": {
           "mode": "none",
@@ -374,11 +357,9 @@
     {
       "id": "tpl_rehab_ivadec",
       "name": "Aplicación IVADEC",
-      "subtitle": "Puntual (Z736)",
+      "subtitle": "Certificación (Z736)",
       "category": "Rehabilitación",
       "color": "indigo",
-      "updatesPatientMemory": false,
-      "countAsSession": false,
       "rules": {
         "hipotesis": {
           "mode": "fixed",
@@ -396,8 +377,7 @@
         },
         "procedimientos": {
           "mode": "none",
-          "fixedList": [],
-          "excludeCodes": []
+          "fixedList": []
         },
         "observaciones": {
           "mode": "none",
@@ -461,9 +441,6 @@
     }
   ],
   "config": {
-    "excludedRepeatFonasa": [
-      "0601001"
-    ],
     "frequentFonasa": [
       "0601001"
     ]

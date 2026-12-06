@@ -1,7 +1,7 @@
 {
   "format": "fichaagil_template_pack_v2",
   "packName": "Salud de la Mujer",
-  "exportedAt": "2026-12-03T13:54:37.678Z",
+  "exportedAt": "2026-12-06T15:00:00.000Z",
   "templates": [
     {
       "id": "tpl_mat_ing_prenatal",
@@ -9,8 +9,6 @@
       "subtitle": "Primera atención",
       "category": "Salud de la Mujer",
       "color": "teal",
-      "updatesPatientMemory": true,
-      "countAsSession": false,
       "rules": {
         "hipotesis": {
           "mode": "fixed",
@@ -28,8 +26,7 @@
         },
         "procedimientos": {
           "mode": "none",
-          "fixedList": [],
-          "excludeCodes": []
+          "fixedList": []
         },
         "observaciones": {
           "mode": "fixed",
@@ -74,21 +71,18 @@
       "subtitle": "Seguimiento",
       "category": "Salud de la Mujer",
       "color": "teal",
-      "updatesPatientMemory": true,
-      "countAsSession": false,
       "rules": {
         "hipotesis": {
-          "mode": "inherit_patient",
+          "mode": "none",
           "fixedValue": ""
         },
         "diagnosticos": {
-          "mode": "inherit_patient",
+          "mode": "none",
           "fixedList": []
         },
         "procedimientos": {
           "mode": "none",
-          "fixedList": [],
-          "excludeCodes": []
+          "fixedList": []
         },
         "observaciones": {
           "mode": "none",
@@ -130,11 +124,9 @@
     {
       "id": "tpl_mat_gine_pap",
       "name": "Control Gine / PAP",
-      "subtitle": "Preventivo puntual",
+      "subtitle": "Preventivo",
       "category": "Salud de la Mujer",
       "color": "indigo",
-      "updatesPatientMemory": false,
-      "countAsSession": false,
       "rules": {
         "hipotesis": {
           "mode": "none",
@@ -146,8 +138,7 @@
         },
         "procedimientos": {
           "mode": "none",
-          "fixedList": [],
-          "excludeCodes": []
+          "fixedList": []
         },
         "observaciones": {
           "mode": "fixed",

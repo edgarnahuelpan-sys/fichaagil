@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FichaAgil — Asistente Clínico APS Gratuito · Tutorial y Repositorio de Packs</title>
-  <meta name="description" content="Extensión 100% gratuita para Chrome y Edge que agiliza fichas clínicas repetitivas en APS con plantillas propias multi-actividad, textos rápidos y repositorio comunitario de Packs." />
+  <meta name="description" content="Extensión 100% gratuita para Chrome y Edge que agiliza fichas clínicas repetitivas en APS con plantillas genéricas multi-actividad, textos rápidos y repositorio de Packs. Cero datos de pacientes." />
   <link rel="icon" type="image/png" href="assets/icon128.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -40,7 +40,7 @@
           <span class="eyebrow">Extensión gratuita para Chrome y Edge · APS Chile</span>
           <h1>Completa tus fichas repetitivas en segundos, sin plantillas impuestas.</h1>
           <p class="hero-lead">
-            FichaAgil parte 100% limpia: graba tus propias atenciones como botones de 1 clic —incluyendo múltiples actividades, observaciones y exámenes complementarios— o importa solo los Packs de tu especialidad desde este repositorio.
+            FichaAgil parte 100% limpia y <strong>sin almacenar datos de pacientes</strong>: graba tus propias plantillas genéricas como botones de 1 clic —incluyendo múltiples actividades, observaciones, códigos y exámenes complementarios— o importa los Packs de tu especialidad desde este repositorio.
           </p>
           <div class="hero-cta">
             <a class="btn btn-primary btn-lg" id="hero-install-btn" href="#repositorio">Explorar Repositorio de Packs</a>
@@ -48,7 +48,7 @@
           </div>
           <div class="hero-meta">
             <span>✓ 100% gratuita</span>
-            <span>✓ Cero datos de pacientes en la nube</span>
+            <span>✓ Cero datos de pacientes</span>
             <span>✓ Nunca guarda la ficha por ti</span>
           </div>
         </div>
@@ -59,20 +59,20 @@
             <div class="demo-topbar-left">
               <span>⋮⋮</span>
               <span>FichaAgil</span>
-              <span class="demo-badge">v3.0</span>
+              <span class="demo-badge">v3.3</span>
             </div>
-            <span style="font-size:11.5px; color:#94a3b8;">☁ Sincronizado · 🔒 PIN</span>
+            <span style="font-size:11.5px; color:#94a3b8;">☁ Sincronizado · 🔒 PIN opcional</span>
           </div>
           <div class="demo-body">
             <div class="demo-patient">
               <div>
-                <strong>12.345.678-9 · Usuario ejemplo</strong>
-                <span class="muted">Última atención: 18/08/2026 (hace 3 meses) · Memoria local</span>
+                <strong>Solo plantillas genéricas</strong>
+                <span class="muted">Ficha Completa y Atención Abreviada · Sin datos de pacientes</span>
               </div>
-              <span class="demo-status">Reconocido</span>
+              <span class="demo-status">100% local</span>
             </div>
 
-            <div class="demo-pack-label">Prueba hacer clic en una plantilla de ejemplo:</div>
+            <div class="demo-pack-label">Prueba hacer clic en una plantilla genérica de ejemplo:</div>
             <div class="demo-tpl-row" id="hero-demo-tabs" role="tablist">
               <button class="demo-tpl-btn is-active" type="button" data-demo="rehab" role="tab" aria-selected="true">
                 <b>Ingreso + Sesión</b>
@@ -84,7 +84,7 @@
               </button>
               <button class="demo-tpl-btn" type="button" data-demo="pscv" role="tab" aria-selected="false">
                 <b>Control PSCV</b>
-                <small>Hereda CIE-10</small>
+                <small>Plantilla base</small>
               </button>
             </div>
 
@@ -105,33 +105,33 @@
     <section class="section section-alt" id="como-funciona">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">Diseñada para box clínicos reales</span>
-          <h2>Una herramienta limpia, privada y adaptable a cada estamento.</h2>
-          <p>Separamos la extensión del catálogo de especialidades para que instales una herramienta liviana y cargues únicamente lo que usa tu profesión.</p>
+          <span class="eyebrow">Privacidad por diseño para box clínicos reales</span>
+          <h2>Una herramienta limpia, sin datos personales y adaptable a cada estamento.</h2>
+          <p>Separamos la extensión del catálogo de especialidades para que instales una herramienta liviana, auditable y cargues únicamente las plantillas genéricas que usa tu profesión.</p>
         </div>
 
         <div class="pillars-grid">
           <article class="pillar">
-            <div class="pillar-num">01 / PRIVACIDAD LOCAL</div>
-            <h3>Pacientes y PIN nunca salen de tu PC</h3>
+            <div class="pillar-num">01 / CERO DATOS DE PACIENTES</div>
+            <h3>No lee ni almacena historiales</h3>
             <p>
-              La sincronización gratuita de Chrome/Edge (<code>chrome.storage.sync</code>) sube únicamente tus plantillas y textos rápidos para que sigas trabajando desde tu casa. La memoria opcional de última atención y tu PIN SHA-256 permanecen 100% locales.
+              FichaAgil nunca lee RUTs ni guarda historiales clínicos de pacientes ni de profesionales. Solo almacena tus plantillas genéricas y textos rápidos; si activas la sincronización del navegador (<code>chrome.storage.sync</code>), únicamente esas plantillas se sincronizan con tu cuenta.
             </p>
           </article>
 
           <article class="pillar">
             <div class="pillar-num">02 / MULTI-ESPECIALIDAD REAL</div>
-            <h3>Lee las actividades de tu propio perfil</h3>
+            <h3>Ficha Completa y Atención Abreviada</h3>
             <p>
-              No impone listados fijos. Al grabar una ficha, FichaAgil captura las actividades y subactividades exactas que RAS despliega para tu estamento —ya sea 1 actividad o varias en cadena, como <em>Ingreso + Sesión</em>.
+              No impone listados fijos. Al grabar una plantilla genérica, captura las actividades y subactividades exactas de tu perfil —1 o varias en cadena, como <em>Ingreso + Sesión</em>— y detecta automáticamente si estás en Ficha Completa o en Atención Abreviada.
             </p>
           </article>
 
           <article class="pillar">
-            <div class="pillar-num">03 / SIN TIEMPOS FIJOS</div>
-            <h3>Memoria flexible, tú decides</h3>
+            <div class="pillar-num">03 / BOX COMPARTIDOS</div>
+            <h3>Perfiles independientes y Packs .json</h3>
             <p>
-              Si activas la memoria local, reconoce cuándo vino el usuario por última vez (fecha y tiempo transcurrido) y sus diagnósticos o prestaciones previas, sin imponerte plazos fijos de control. Y si prefieres no usar memoria, la apagas con 1 clic.
+              Si compartes el computador con otros colegas, cada profesional puede crear su propio perfil separado con PIN opcional (SHA-256 local) y exportar o importar sus Packs de plantillas genéricas en formato <code>.json</code> en 2 clics.
             </p>
           </article>
         </div>
@@ -144,7 +144,7 @@
         <div class="section-head">
           <span class="eyebrow">Guía práctica</span>
           <h2>Tutorial paso a paso</h2>
-          <p>En menos de 3 minutos puedes instalar FichaAgil, grabar tu primera plantilla real o importar un Pack listo del repositorio.</p>
+          <p>En menos de 3 minutos puedes instalar FichaAgil, grabar tu primera plantilla genérica o importar un Pack listo del repositorio.</p>
         </div>
 
         <div class="tutorial-layout">
@@ -159,8 +159,8 @@
             <button class="step-tab" type="button" data-step="1" role="tab" aria-selected="false">
               <span class="step-num">2</span>
               <div>
-                <strong>Graba tu primera ficha</strong>
-                <span>Convierte una atención real en botón</span>
+                <strong>Graba tu primera plantilla</strong>
+                <span>Convierte tus textos genéricos en botón</span>
               </div>
             </button>
             <button class="step-tab" type="button" data-step="2" role="tab" aria-selected="false">
@@ -180,8 +180,8 @@
             <button class="step-tab" type="button" data-step="4" role="tab" aria-selected="false">
               <span class="step-num">5</span>
               <div>
-                <strong>Textos rápidos, Nube y PIN</strong>
-                <span>Trabaja en el CESFAM y en tu casa seguro</span>
+                <strong>Textos rápidos, Perfiles, Nube y PIN</strong>
+                <span>Trabaja ordenado en boxes compartidos</span>
               </div>
             </button>
           </div>
@@ -200,7 +200,7 @@
           <span class="eyebrow">Biblioteca abierta de plantillas</span>
           <h2>Repositorio de Packs por Especialidad</h2>
           <p>
-            Descarga el archivo <code>.json</code> del Pack que necesites e impórtalo en FichaAgil desde <strong>Plantillas → Importar Pack</strong> (o directo desde la pantalla de bienvenida). Todos los archivos están verificados y libres de datos de pacientes.
+            Descarga el archivo <code>.json</code> del Pack que necesites e impórtalo en FichaAgil desde <strong>Plantillas → Importar Pack</strong> (o directo desde la pantalla de bienvenida). Todos los archivos contienen exclusivamente plantillas genéricas y están 100% libres de datos personales.
           </p>
         </div>
 
@@ -221,7 +221,7 @@
           <div>
             <h3>¿Creaste un Pack útil para tu profesión o programa?</h3>
             <p>
-              Puedes compartirlo con otros profesionales APS sin ningún riesgo de privacidad: el botón <strong>Exportar</strong> de cada Pack en FichaAgil genera un archivo <code>.json</code> sanitizado que solo incluye tus plantillas y textos genéricos, jamás datos de pacientes ni tu PIN.
+              Puedes compartirlo con otros profesionales APS sin ningún riesgo de privacidad: el botón <strong>Exportar</strong> de cada Pack en FichaAgil genera un archivo <code>.json</code> con únicamente tus plantillas y textos genéricos, jamás datos personales ni tu PIN.
             </p>
           </div>
           <div class="contribute-steps">
@@ -243,6 +243,15 @@
 
         <div class="faq-list">
           <details class="faq-item" open>
+            <summary>¿FichaAgil guarda o lee datos de pacientes?</summary>
+            <div class="faq-body">
+              <p>
+                No. Desde la versión 3.3, FichaAgil está diseñada bajo privacidad estricta: no lee RUTs ni nombres de pacientes o profesionales, no mantiene historiales clínicos locales y no se conecta a servidores externos. Almacena únicamente tus plantillas genéricas y textos rápidos.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
             <summary>¿Por qué la extensión viene sin plantillas precargadas?</summary>
             <div class="faq-body">
               <p>
@@ -264,16 +273,16 @@
             <summary>¿Puedo agregar más de una actividad en la misma atención?</summary>
             <div class="faq-body">
               <p>
-                Sí. Desde la versión 2.2/3.0 cada plantilla soporta múltiples actividades en cadena (por ejemplo, <em>Ingreso + Sesión</em> o <em>Control + Consejería</em>). Si las agregas en la grilla de RAS y presionas <strong>Grabar ficha actual como Plantilla</strong>, FichaAgil captura todas automáticamente y luego las inserta en orden esperando cada carga del sistema.
+                Sí. Cada plantilla de Ficha Completa soporta múltiples actividades en cadena (por ejemplo, <em>Ingreso + Sesión</em> o <em>Control + Consejería</em>). Si las agregas en la grilla de RAS y presionas <strong>Grabar ficha actual como Plantilla</strong>, FichaAgil captura todas automáticamente y luego las inserta en orden esperando cada carga del sistema.
               </p>
             </div>
           </details>
 
           <details class="faq-item">
-            <summary>¿Cómo sigo trabajando con mis mismas plantillas desde mi casa?</summary>
+            <summary>¿Cómo llevo mis plantillas a otro computador o box compartido?</summary>
             <div class="faq-body">
               <p>
-                Inicia sesión con tu cuenta personal de Google Chrome o Microsoft Edge en ambos computadores y mantén activada la sincronización en <strong>Config</strong>. Tus plantillas y textos rápidos se sincronizan automáticamente mediante la nube del propio navegador, mientras que el historial de pacientes y tu PIN quedan estrictamente en el equipo local.
+                Puedes exportar tu perfil completo de plantillas y textos en formato <code>.json</code> desde <strong>Config → Exportar Perfil (.json)</strong> e importarlo en otro equipo en 2 clics, o activar la sincronización opcional de tu navegador (<code>chrome.storage.sync</code>) en un perfil. En boxes compartidos, cada colega puede crear su propio perfil independiente con PIN local opcional.
               </p>
             </div>
           </details>
@@ -294,7 +303,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <strong>FichaAgil v3.0</strong> — Herramienta gratuita e independiente para profesionales APS.<br />
+        <strong>FichaAgil v3.3</strong> — Herramienta gratuita e independiente para profesionales APS.<br />
         No afiliada ni respaldada por RAS Valdivia ni por ningún Servicio de Salud.
       </div>
       <div class="footer-links">

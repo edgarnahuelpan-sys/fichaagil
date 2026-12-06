@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Política de Privacidad — FichaAgil</title>
-  <meta name="description" content="Política de privacidad oficial de la extensión FichaAgil para Chrome y Microsoft Edge. Cero recolección de datos clínicos ni envío a servidores externos." />
+  <meta name="description" content="Política de privacidad oficial de la extensión FichaAgil v3.3+ para Chrome y Microsoft Edge. No lee, no almacena ni transmite datos de pacientes ni de usuarios." />
   <link rel="icon" type="image/png" href="assets/icon128.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -33,63 +33,64 @@
   <main class="section">
     <div class="container">
       <article class="prose-wrap">
-        <span class="eyebrow">Transparencia y Seguridad Clínica</span>
+        <span class="eyebrow">Privacidad por Diseño</span>
         <h1>Política de Privacidad de FichaAgil</h1>
-        <p class="prose-date">Última actualización: diciembre de 2026 · Aplica a FichaAgil v3.0+ (Google Chrome y Microsoft Edge)</p>
+        <p class="prose-date">Última actualización: diciembre de 2026 · Aplica a FichaAgil v3.3+ (Google Chrome y Microsoft Edge)</p>
 
         <div class="prose-highlight">
-          <strong>Resumen directo:</strong> FichaAgil <strong>no recopila, no vende y no envía a ningún servidor externo</strong> datos personales ni información clínica de pacientes. Toda la memoria opcional de pacientes y el PIN local permanecen estrictamente en tu propio computador.
+          <strong>Resumen directo:</strong> FichaAgil <strong>no lee, no recopila, no almacena y no envía a ningún servidor externo</strong> datos personales, RUTs ni información clínica de pacientes o profesionales. La extensión almacena únicamente tus plantillas genéricas y textos rápidos dentro de tu propio navegador.
         </div>
 
-        <h2>1. Propósito único de la extensión</h2>
+        <h2>1. Finalidad única de la extensión</h2>
         <p>
-          FichaAgil es una herramienta gratuita e independiente de productividad destinada a ayudar a profesionales de Atención Primaria de Salud (APS) a completar formularios repetitivos mediante plantillas configurables por el propio usuario y textos rápidos. FichaAgil <strong>no guarda ni envía fichas automáticamente</strong>; el profesional siempre revisa y confirma manualmente cada registro.
+          FichaAgil es una herramienta gratuita e independiente de productividad destinada a ayudar a profesionales de Atención Primaria de Salud (APS) a agilizar el llenado manual de formularios repetitivos mediante plantillas genéricas multi-actividad y textos rápidos definidos por el propio usuario. FichaAgil <strong>no lee ni almacena datos de pacientes</strong> y <strong>nunca guarda ni envía fichas automáticamente</strong>; el profesional siempre revisa y confirma manualmente cada registro.
         </p>
 
-        <h2>2. Qué datos se almacenan y dónde</h2>
+        <h2>2. Qué información se guarda y dónde</h2>
         <ul>
           <li>
-            <strong>Plantillas propias, textos predeterminados y preferencias de interfaz (<code>chrome.storage.sync</code>):</strong>
-            si activas la sincronización opcional de tu navegador, Chrome o Edge sincronizan únicamente tus plantillas de texto, códigos de referencia y preferencias usando la cuenta privada de tu propio navegador. Estos elementos <strong>nunca</strong> contienen datos de pacientes.
+            <strong>Plantillas genéricas, textos rápidos y preferencias (<code>chrome.storage.local</code> y opcionalmente <code>chrome.storage.sync</code>):</strong>
+            guarda únicamente las plantillas genéricas creadas o importadas por el usuario (textos predeterminados, códigos de catálogo CIE-10/FONASA, actividades y preferencias de interfaz). Si activas la sincronización opcional de tu navegador en un perfil, Chrome o Edge sincronizan únicamente esas plantillas y textos genéricos usando tu propia cuenta del navegador.
           </li>
           <li>
-            <strong>Memoria local opcional de última atención (<code>chrome.storage.local</code>):</strong>
-            si el profesional decide mantener activada la memoria local de pacientes, el navegador guarda únicamente en ese computador específico el identificador del usuario, fecha de última atención y diagnósticos/prestaciones previas para agilizar controles repetitivos. Esta memoria puede desactivarse o borrarse en cualquier momento desde la pestaña <strong>Config</strong>.
+            <strong>Perfiles locales para equipos compartidos (<code>chrome.storage.local</code>):</strong>
+            permite crear manualmente perfiles separados por nombre o especialidad en un mismo computador para mantener ordenadas las plantillas de cada profesional. FichaAgil no lee el RUT ni credenciales del profesional ni de los pacientes.
           </li>
           <li>
-            <strong>PIN de bloqueo local (<code>chrome.storage.local</code>):</strong>
-            si activas el bloqueo por PIN para equipos compartidos, el PIN se almacena únicamente en forma de hash criptográfico <strong>SHA-256 con salt aleatorio</strong> en almacenamiento local y nunca se sincroniza ni se transmite.
+            <strong>PIN local opcional (<code>chrome.storage.local</code>):</strong>
+            si decides activar un PIN opcional para evitar modificaciones accidentales a tus plantillas en un computador compartido, el PIN se almacena únicamente en forma de hash criptográfico <strong>SHA-256 con salt aleatorio</strong> en el almacenamiento local del dispositivo, nunca se sincroniza y nunca se transmite fuera del navegador.
           </li>
         </ul>
 
         <h2>3. Permisos solicitados</h2>
         <ul>
           <li>
-            <strong><code>storage</code>:</strong> necesario exclusivamente para guardar tus plantillas, textos rápidos, configuración local y memoria opcional dentro de tu navegador.
+            <strong><code>storage</code>:</strong> utilizado exclusivamente para almacenar dentro del navegador tus perfiles locales de plantillas genéricas, textos rápidos, preferencias de interfaz y el hash local del PIN opcional.
           </li>
           <li>
-            <strong>Acceso al sitio de ficha clínica configurado:</strong> limitado estrictamente a la pantalla de atención clínica donde el usuario activa la herramienta, para leer y rellenar los campos del formulario cuando el usuario hace clic en una plantilla o texto rápido.
+            <strong>Acceso al sitio clínico configurado (<code>rasvaldivia.cl</code>, pantalla <code>Rcec_detalle_atencion*</code>):</strong>
+            limitado estrictamente a la pantalla de registro de atención donde el usuario activa la herramienta, únicamente para rellenar los campos del formulario cuando el profesional hace clic manualmente en una plantilla o texto rápido (o para leer textos/códigos genéricos al grabar una nueva plantilla por acción explícita del usuario). No lee otras pestañas ni transmite información fuera del navegador.
           </li>
         </ul>
 
-        <h2>4. Packs de Plantillas (.json) compartidos</h2>
+        <h2>4. Packs y Perfiles (.json) exportables</h2>
         <p>
-          Al exportar un Pack de Plantillas desde FichaAgil o al descargar uno desde el Repositorio web, el archivo <code>.json</code> contiene exclusivamente definiciones genéricas de plantillas y textos rápidos. El exportador excluye técnicamente cualquier dato de pacientes, historiales o PIN.
+          Al exportar un Pack de Plantillas o un Perfil desde FichaAgil, o al descargar un Pack desde el Repositorio web, el archivo <code>.json</code> contiene exclusivamente definiciones genéricas de plantillas, textos rápidos y códigos de catálogo. El exportador excluye técnicamente cualquier PIN o dato identificatorio. Es responsabilidad del usuario no introducir nombres, RUTs ni datos personales de pacientes dentro de sus plantillas genéricas.
         </p>
 
-        <h2>5. Ausencia de analítica, publicidad y servidores de terceros</h2>
+        <h2>5. Cero código remoto, cero analítica y cero servidores externos</h2>
         <p>
-          FichaAgil no incluye rastreadores, publicidad, cookies de terceros ni telemetría. Los datos de los usuarios no se transfieren, venden ni comparten con terceros bajo ninguna circunstancia.
+          FichaAgil se ejecuta 100% de forma local en el navegador: no utiliza código alojado de forma remota, no incluye rastreadores, publicidad, cookies de terceros ni telemetría, y no realiza conexiones de red a servidores propios ni de terceros. Ningún dato de usuario se vende, transfiere ni comparte con terceros bajo ninguna circunstancia.
         </p>
 
-        <h2>6. Independencia institucional</h2>
+        <h2>6. Independencia institucional y responsabilidad clínica</h2>
         <p>
-          FichaAgil es un proyecto independiente desarrollado para apoyar el trabajo diario de profesionales de salud. No está afiliada, patrocinada ni respaldada oficialmente por RAS Valdivia ni por ningún Servicio de Salud o entidad gubernamental.
+          FichaAgil es un proyecto independiente de apoyo a la digitación desarrollado para profesionales de salud. No está afiliada, patrocinada ni respaldada oficialmente por RAS Valdivia ni por ningún Servicio de Salud o entidad gubernamental. La extensión se entrega "tal cual", no constituye un dispositivo médico y no reemplaza el criterio clínico: el profesional es siempre responsable de revisar la exactitud de cada registro antes de guardarlo y de cumplir las políticas de seguridad informática de su establecimiento.
         </p>
 
         <h2>7. Control del usuario y eliminación de datos</h2>
         <p>
-          Puedes eliminar pacientes individuales desde la pestaña <strong>Usuarios</strong>, desactivar la memoria local en <strong>Config</strong>, restablecer por completo todo el almacenamiento o desinstalar la extensión en cualquier momento.
+          Puedes editar o eliminar cualquier plantilla, texto rápido o perfil en cualquier momento desde la extensión, restablecer por completo un perfil en la pestaña <strong>Config</strong>, o eliminar todo el almacenamiento desinstalando la extensión desde tu navegador.
         </p>
       </article>
     </div>
@@ -98,7 +99,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <strong>FichaAgil</strong> · Herramienta gratuita e independiente para profesionales APS.
+        <strong>FichaAgil v3.3</strong> · Herramienta gratuita e independiente para profesionales APS.
       </div>
       <div class="footer-links">
         <a href="index.html">Inicio</a>

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T13:54:37.679Z",
+  "updatedAt": "2026-12-06T15:00:00.000Z",
   "packs": [
     {
       "id": "rehabilitacion-integral",
@@ -7,13 +7,13 @@
       "name": "Rehabilitación Integral",
       "specialty": "Rehabilitación",
       "author": "Comunidad FichaAgil",
-      "version": "1.0",
-      "description": "Flujo completo para salas de rehabilitación APS: Sesión repetitiva, Ingreso (PTI + 0601001), Ingreso + Sesión en la misma atención (2 actividades), Consulta, Credencial de Discapacidad e IVADEC. Incluye exclusión automática de 0601001 al repetir sesiones.",
+      "version": "1.1",
+      "description": "Flujo base para salas de rehabilitación APS: Sesión, Ingreso (PTI + 0601001), Ingreso + Sesión en la misma atención (2 actividades en cadena), Consulta, Credencial de Discapacidad e IVADEC.",
       "tags": [
         "Kinesiología",
         "Terapia Ocupacional",
         "Multi-actividad",
-        "Excluye 0601001"
+        "PTI"
       ],
       "templateCount": 6,
       "snippetCount": 2,
@@ -32,8 +32,8 @@
       "name": "Enfermería / Crónicos (PSCV)",
       "specialty": "Enfermería",
       "author": "Comunidad FichaAgil",
-      "version": "1.0",
-      "description": "Plantillas base para controles cardiovasculares (hereda CIE-10 e hipótesis del usuario), examen preventivo (EMPAM/EMPA) y curaciones puntuales. Recuerda calibrar las actividades a tu perfil de Enfermería con \"+ Leer de la ficha\".",
+      "version": "1.1",
+      "description": "Plantillas genéricas base para controles cardiovasculares (PSCV), examen preventivo (EMPAM/EMPA) y curaciones. Recuerda calibrar las actividades a tu perfil de Enfermería con \"+ Leer de la ficha\".",
       "tags": [
         "PSCV",
         "EMPAM / EMPA",
@@ -54,7 +54,7 @@
       "name": "Matronería / Salud de la Mujer",
       "specialty": "Matronería",
       "author": "Comunidad FichaAgil",
-      "version": "1.0",
+      "version": "1.1",
       "description": "Pack agrupado para matronas en APS: Ingreso Prenatal (con Exámenes complementarios precargados), Control Prenatal y Control Ginecológico / PAP. Calibra tus actividades propias en 1 clic con \"+ Leer de la ficha\".",
       "tags": [
         "Matronería",
@@ -73,16 +73,16 @@
     {
       "id": "procedimientos-puntuales",
       "file": "packs/procedimientos-puntuales.json",
-      "name": "Atenciones Puntuales (sin memoria)",
+      "name": "Procedimientos y Certificaciones",
       "specialty": "Procedimientos puntuales",
       "author": "Comunidad FichaAgil",
-      "version": "1.0",
-      "description": "Ideal para box de procedimientos o certificaciones donde no necesitas heredar historial de pacientes: Credencial de Discapacidad, Aplicación IVADEC y plantilla base de procedimiento rápido.",
+      "version": "1.1",
+      "description": "Ideal para box de procedimientos o certificaciones rápidas con textos y códigos genéricos: Credencial de Discapacidad, Aplicación IVADEC y plantilla base de procedimiento rápido.",
       "tags": [
-        "Puntual",
-        "Sin memoria",
+        "Procedimientos",
         "IVADEC",
-        "Certificaciones"
+        "Certificaciones",
+        "Plantillas base"
       ],
       "templateCount": 3,
       "snippetCount": 0,

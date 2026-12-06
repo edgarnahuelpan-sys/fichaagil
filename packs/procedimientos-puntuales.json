@@ -1,16 +1,14 @@
 {
   "format": "fichaagil_template_pack_v2",
   "packName": "Atenciones puntuales",
-  "exportedAt": "2026-12-03T13:54:37.678Z",
+  "exportedAt": "2026-12-06T15:00:00.000Z",
   "templates": [
     {
       "id": "tpl_punt_credencial",
       "name": "Credencial Discap.",
-      "subtitle": "Puntual (Z736)",
+      "subtitle": "Certificación (Z736)",
       "category": "Atenciones puntuales",
       "color": "indigo",
-      "updatesPatientMemory": false,
-      "countAsSession": false,
       "rules": {
         "hipotesis": {
           "mode": "fixed",
@@ -28,8 +26,7 @@
         },
         "procedimientos": {
           "mode": "none",
-          "fixedList": [],
-          "excludeCodes": []
+          "fixedList": []
         },
         "observaciones": {
           "mode": "none",
@@ -71,11 +68,9 @@
     {
       "id": "tpl_punt_ivadec",
       "name": "Aplicación IVADEC",
-      "subtitle": "Puntual (Z736)",
+      "subtitle": "Certificación (Z736)",
       "category": "Atenciones puntuales",
       "color": "indigo",
-      "updatesPatientMemory": false,
-      "countAsSession": false,
       "rules": {
         "hipotesis": {
           "mode": "fixed",
@@ -93,8 +88,7 @@
         },
         "procedimientos": {
           "mode": "none",
-          "fixedList": [],
-          "excludeCodes": []
+          "fixedList": []
         },
         "observaciones": {
           "mode": "none",
@@ -139,8 +133,6 @@
       "subtitle": "Base personalizable",
       "category": "Atenciones puntuales",
       "color": "amber",
-      "updatesPatientMemory": false,
-      "countAsSession": false,
       "rules": {
         "hipotesis": {
           "mode": "none",
@@ -152,8 +144,7 @@
         },
         "procedimientos": {
           "mode": "none",
-          "fixedList": [],
-          "excludeCodes": []
+          "fixedList": []
         },
         "observaciones": {
           "mode": "fixed",

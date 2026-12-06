@@ -3,7 +3,7 @@
 
   // Fallback embedded snapshot so the repository also works seamlessly if opened locally via file://
   const EMBEDDED_CATALOG = {
-  "updatedAt": "2026-12-03T13:54:37.679Z",
+  "updatedAt": "2026-12-06T15:00:00.000Z",
   "packs": [
     {
       "id": "rehabilitacion-integral",
@@ -11,13 +11,13 @@
       "name": "Rehabilitación Integral",
       "specialty": "Rehabilitación",
       "author": "Comunidad FichaAgil",
-      "version": "1.0",
-      "description": "Flujo completo para salas de rehabilitación APS: Sesión repetitiva, Ingreso (PTI + 0601001), Ingreso + Sesión en la misma atención (2 actividades), Consulta, Credencial de Discapacidad e IVADEC. Incluye exclusión automática de 0601001 al repetir sesiones.",
+      "version": "1.1",
+      "description": "Flujo base para salas de rehabilitación APS: Sesión, Ingreso (PTI + 0601001), Ingreso + Sesión en la misma atención (2 actividades en cadena), Consulta, Credencial de Discapacidad e IVADEC.",
       "tags": [
         "Kinesiología",
         "Terapia Ocupacional",
         "Multi-actividad",
-        "Excluye 0601001"
+        "PTI"
       ],
       "templateCount": 6,
       "snippetCount": 2,
@@ -36,8 +36,8 @@
       "name": "Enfermería / Crónicos (PSCV)",
       "specialty": "Enfermería",
       "author": "Comunidad FichaAgil",
-      "version": "1.0",
-      "description": "Plantillas base para controles cardiovasculares (hereda CIE-10 e hipótesis del usuario), examen preventivo (EMPAM/EMPA) y curaciones puntuales. Recuerda calibrar las actividades a tu perfil de Enfermería con \"+ Leer de la ficha\".",
+      "version": "1.1",
+      "description": "Plantillas genéricas base para controles cardiovasculares (PSCV), examen preventivo (EMPAM/EMPA) y curaciones. Recuerda calibrar las actividades a tu perfil de Enfermería con \"+ Leer de la ficha\".",
       "tags": [
         "PSCV",
         "EMPAM / EMPA",
@@ -58,7 +58,7 @@
       "name": "Matronería / Salud de la Mujer",
       "specialty": "Matronería",
       "author": "Comunidad FichaAgil",
-      "version": "1.0",
+      "version": "1.1",
       "description": "Pack agrupado para matronas en APS: Ingreso Prenatal (con Exámenes complementarios precargados), Control Prenatal y Control Ginecológico / PAP. Calibra tus actividades propias en 1 clic con \"+ Leer de la ficha\".",
       "tags": [
         "Matronería",
@@ -77,16 +77,16 @@
     {
       "id": "procedimientos-puntuales",
       "file": "packs/procedimientos-puntuales.json",
-      "name": "Atenciones Puntuales (sin memoria)",
+      "name": "Procedimientos y Certificaciones",
       "specialty": "Procedimientos puntuales",
       "author": "Comunidad FichaAgil",
-      "version": "1.0",
-      "description": "Ideal para box de procedimientos o certificaciones donde no necesitas heredar historial de pacientes: Credencial de Discapacidad, Aplicación IVADEC y plantilla base de procedimiento rápido.",
+      "version": "1.1",
+      "description": "Ideal para box de procedimientos o certificaciones rápidas con textos y códigos genéricos: Credencial de Discapacidad, Aplicación IVADEC y plantilla base de procedimiento rápido.",
       "tags": [
-        "Puntual",
-        "Sin memoria",
+        "Procedimientos",
         "IVADEC",
-        "Certificaciones"
+        "Certificaciones",
+        "Plantillas base"
       ],
       "templateCount": 3,
       "snippetCount": 0,
@@ -99,34 +99,412 @@
   ]
 };
   const EMBEDDED_PACKS = {
+  "enfermeria-pscv": {
+    "format": "fichaagil_template_pack_v2",
+    "packName": "Enfermería / Crónicos (PSCV)",
+    "exportedAt": "2026-12-06T15:00:00.000Z",
+    "templates": [
+      {
+        "id": "tpl_enf_pscv",
+        "name": "Control PSCV",
+        "subtitle": "Plantilla base",
+        "category": "Enfermería PSCV",
+        "color": "teal",
+        "rules": {
+          "hipotesis": {
+            "mode": "none",
+            "fixedValue": ""
+          },
+          "diagnosticos": {
+            "mode": "none",
+            "fixedList": []
+          },
+          "procedimientos": {
+            "mode": "none",
+            "fixedList": []
+          },
+          "observaciones": {
+            "mode": "none",
+            "fixedValue": ""
+          },
+          "examenesCompl": {
+            "mode": "fixed",
+            "fixedValue": "Se revisan/solicitan exámenes de control PSCV según vigencia (perfil lipídico, glicemia/HbA1c, creatinina/VFG, RAC)."
+          },
+          "anamnesis": {
+            "mode": "fixed",
+            "fixedValue": "Asiste a control de Programa de Salud Cardiovascular (PSCV). Refiere adherencia a tratamiento farmacológico y medidas no farmacológicas."
+          },
+          "examenFisico": {
+            "mode": "fixed",
+            "fixedValue": "PA: ___/___ mmHg | FC: ___ lpm | Peso: ___ kg | Talla: ___ m | IMC: ___ | CC: ___ cm | Evaluación pie diabético: ___."
+          },
+          "tratamiento": {
+            "mode": "fixed",
+            "fixedValue": "Se educa en alimentación saludable, actividad física y adherencia farmacológica. Se acuerda próximo control."
+          },
+          "actividad": {
+            "enabled": false,
+            "tipoId": "",
+            "tipoText": "",
+            "actividadId": "",
+            "actividadText": "",
+            "subactividadId": "",
+            "subactividadText": ""
+          },
+          "actividades": [],
+          "accionATomar": {
+            "enabled": true,
+            "accionId": "12",
+            "accionText": "CONTROL DE PROGRAMA"
+          }
+        }
+      },
+      {
+        "id": "tpl_enf_empam",
+        "name": "EMPAM / EMPA",
+        "subtitle": "Preventivo",
+        "category": "Enfermería PSCV",
+        "color": "indigo",
+        "rules": {
+          "hipotesis": {
+            "mode": "fixed",
+            "fixedValue": "Examen de medicina preventiva"
+          },
+          "diagnosticos": {
+            "mode": "fixed",
+            "fixedList": [
+              {
+                "codigo": "Z000",
+                "diagnostico_id": "",
+                "glosa": ""
+              }
+            ]
+          },
+          "procedimientos": {
+            "mode": "none",
+            "fixedList": []
+          },
+          "observaciones": {
+            "mode": "none",
+            "fixedValue": ""
+          },
+          "examenesCompl": {
+            "mode": "none",
+            "fixedValue": ""
+          },
+          "anamnesis": {
+            "mode": "fixed",
+            "fixedValue": "Usuario asiste para realización de Examen de Medicina Preventiva (EMPA/EMPAM)."
+          },
+          "examenFisico": {
+            "mode": "none",
+            "fixedValue": ""
+          },
+          "tratamiento": {
+            "mode": "fixed",
+            "fixedValue": "Se aplican pautas preventivas correspondientes, consejería breve y entrega de indicaciones."
+          },
+          "actividad": {
+            "enabled": false,
+            "tipoId": "",
+            "tipoText": "",
+            "actividadId": "",
+            "actividadText": "",
+            "subactividadId": "",
+            "subactividadText": ""
+          },
+          "actividades": [],
+          "accionATomar": {
+            "enabled": true,
+            "accionId": "15",
+            "accionText": "CONTROL INTEGRAL"
+          }
+        }
+      },
+      {
+        "id": "tpl_enf_curacion",
+        "name": "Curación / Proc.",
+        "subtitle": "Procedimiento",
+        "category": "Enfermería PSCV",
+        "color": "amber",
+        "rules": {
+          "hipotesis": {
+            "mode": "none",
+            "fixedValue": ""
+          },
+          "diagnosticos": {
+            "mode": "none",
+            "fixedList": []
+          },
+          "procedimientos": {
+            "mode": "none",
+            "fixedList": []
+          },
+          "observaciones": {
+            "mode": "fixed",
+            "fixedValue": "Se realiza curación con técnica aséptica, lavado con suero fisiológico y cobertura según evolución."
+          },
+          "examenesCompl": {
+            "mode": "none",
+            "fixedValue": ""
+          },
+          "anamnesis": {
+            "mode": "fixed",
+            "fixedValue": "Asiste a curación programada. Sin signos sistémicos de infección."
+          },
+          "examenFisico": {
+            "mode": "none",
+            "fixedValue": ""
+          },
+          "tratamiento": {
+            "mode": "fixed",
+            "fixedValue": "Mantener apósito limpio y seco. Consultar ante signos de alarma (eritema, calor local, secreción purulenta o fiebre)."
+          },
+          "actividad": {
+            "enabled": false,
+            "tipoId": "",
+            "tipoText": "",
+            "actividadId": "",
+            "actividadText": "",
+            "subactividadId": "",
+            "subactividadText": ""
+          },
+          "actividades": [],
+          "accionATomar": {
+            "enabled": true,
+            "accionId": "18",
+            "accionText": "EN TRATAMIENTO MISMO PROFESIONAL"
+          }
+        }
+      }
+    ],
+    "snippets": [
+      {
+        "id": "snip_enf_pie",
+        "title": "Pie diabético sin lesiones",
+        "targetId": "examen_fisico_aps",
+        "text": "Evaluación de pies: piel indemne, pulsos pedios presentes bilaterales, sensibilidad conservada al monofilamento, sin lesiones activas."
+      },
+      {
+        "id": "snip_enf_alarma",
+        "title": "Signos de alarma",
+        "targetId": "tratamiento_aps",
+        "text": "Se indican signos de alarma y se refuerza consulta oportuna en SAPU/CESFAM en caso de descompensación."
+      }
+    ]
+  },
+  "procedimientos-puntuales": {
+    "format": "fichaagil_template_pack_v2",
+    "packName": "Atenciones puntuales",
+    "exportedAt": "2026-12-06T15:00:00.000Z",
+    "templates": [
+      {
+        "id": "tpl_punt_credencial",
+        "name": "Credencial Discap.",
+        "subtitle": "Certificación (Z736)",
+        "category": "Atenciones puntuales",
+        "color": "indigo",
+        "rules": {
+          "hipotesis": {
+            "mode": "fixed",
+            "fixedValue": "Trámite credencial de discapacidad"
+          },
+          "diagnosticos": {
+            "mode": "fixed",
+            "fixedList": [
+              {
+                "codigo": "Z736",
+                "diagnostico_id": "",
+                "glosa": ""
+              }
+            ]
+          },
+          "procedimientos": {
+            "mode": "none",
+            "fixedList": []
+          },
+          "observaciones": {
+            "mode": "none",
+            "fixedValue": ""
+          },
+          "examenesCompl": {
+            "mode": "none",
+            "fixedValue": ""
+          },
+          "anamnesis": {
+            "mode": "fixed",
+            "fixedValue": "Usuario asiste para trámite de credencial de discapacidad."
+          },
+          "examenFisico": {
+            "mode": "none",
+            "fixedValue": ""
+          },
+          "tratamiento": {
+            "mode": "fixed",
+            "fixedValue": "Se realiza orientación y entrega de documentación requerida para trámite de credencial de discapacidad."
+          },
+          "actividad": {
+            "enabled": false,
+            "tipoId": "",
+            "tipoText": "",
+            "actividadId": "",
+            "actividadText": "",
+            "subactividadId": "",
+            "subactividadText": ""
+          },
+          "actividades": [],
+          "accionATomar": {
+            "enabled": true,
+            "accionId": "8",
+            "accionText": "ALTA PROFESIONAL NO MEDICO"
+          }
+        }
+      },
+      {
+        "id": "tpl_punt_ivadec",
+        "name": "Aplicación IVADEC",
+        "subtitle": "Certificación (Z736)",
+        "category": "Atenciones puntuales",
+        "color": "indigo",
+        "rules": {
+          "hipotesis": {
+            "mode": "fixed",
+            "fixedValue": "Aplicación IVADEC"
+          },
+          "diagnosticos": {
+            "mode": "fixed",
+            "fixedList": [
+              {
+                "codigo": "Z736",
+                "diagnostico_id": "",
+                "glosa": ""
+              }
+            ]
+          },
+          "procedimientos": {
+            "mode": "none",
+            "fixedList": []
+          },
+          "observaciones": {
+            "mode": "none",
+            "fixedValue": ""
+          },
+          "examenesCompl": {
+            "mode": "none",
+            "fixedValue": ""
+          },
+          "anamnesis": {
+            "mode": "fixed",
+            "fixedValue": "Se aplica instrumento de valoración de desempeño en comunidad (IVADEC) para trámite de credencial de discapacidad."
+          },
+          "examenFisico": {
+            "mode": "none",
+            "fixedValue": ""
+          },
+          "tratamiento": {
+            "mode": "fixed",
+            "fixedValue": "Se realiza aplicación completa de IVADEC y se registra documentación correspondiente para envío a COMPIN."
+          },
+          "actividad": {
+            "enabled": false,
+            "tipoId": "",
+            "tipoText": "",
+            "actividadId": "",
+            "actividadText": "",
+            "subactividadId": "",
+            "subactividadText": ""
+          },
+          "actividades": [],
+          "accionATomar": {
+            "enabled": true,
+            "accionId": "8",
+            "accionText": "ALTA PROFESIONAL NO MEDICO"
+          }
+        }
+      },
+      {
+        "id": "tpl_punt_proc_rapido",
+        "name": "Procedimiento Rápido",
+        "subtitle": "Base personalizable",
+        "category": "Atenciones puntuales",
+        "color": "amber",
+        "rules": {
+          "hipotesis": {
+            "mode": "none",
+            "fixedValue": ""
+          },
+          "diagnosticos": {
+            "mode": "none",
+            "fixedList": []
+          },
+          "procedimientos": {
+            "mode": "none",
+            "fixedList": []
+          },
+          "observaciones": {
+            "mode": "fixed",
+            "fixedValue": "Procedimiento realizado sin incidentes, paciente tolera adecuadamente."
+          },
+          "examenesCompl": {
+            "mode": "none",
+            "fixedValue": ""
+          },
+          "anamnesis": {
+            "mode": "none",
+            "fixedValue": ""
+          },
+          "examenFisico": {
+            "mode": "none",
+            "fixedValue": ""
+          },
+          "tratamiento": {
+            "mode": "fixed",
+            "fixedValue": "Indicaciones posteriores entregadas por escrito. Consultar ante signos de alarma."
+          },
+          "actividad": {
+            "enabled": false,
+            "tipoId": "",
+            "tipoText": "",
+            "actividadId": "",
+            "actividadText": "",
+            "subactividadId": "",
+            "subactividadText": ""
+          },
+          "actividades": [],
+          "accionATomar": {
+            "enabled": true,
+            "accionId": "8",
+            "accionText": "ALTA PROFESIONAL NO MEDICO"
+          }
+        }
+      }
+    ],
+    "snippets": []
+  },
   "rehabilitacion-integral": {
     "format": "fichaagil_template_pack_v2",
     "packName": "Rehabilitación Integral",
-    "exportedAt": "2026-12-03T13:54:37.678Z",
+    "exportedAt": "2026-12-06T15:00:00.000Z",
     "templates": [
       {
         "id": "tpl_rehab_sesion",
         "name": "Sesión",
-        "subtitle": "Repite usuario",
+        "subtitle": "Plantilla base",
         "category": "Rehabilitación",
         "color": "teal",
-        "updatesPatientMemory": true,
-        "countAsSession": true,
         "rules": {
           "hipotesis": {
-            "mode": "inherit_patient",
+            "mode": "none",
             "fixedValue": ""
           },
           "diagnosticos": {
-            "mode": "inherit_patient",
+            "mode": "none",
             "fixedList": []
           },
           "procedimientos": {
-            "mode": "inherit_patient",
-            "fixedList": [],
-            "excludeCodes": [
-              "0601001"
-            ]
+            "mode": "none",
+            "fixedList": []
           },
           "observaciones": {
             "mode": "none",
@@ -145,7 +523,7 @@
             "fixedValue": ""
           },
           "tratamiento": {
-            "mode": "inherit_patient",
+            "mode": "none",
             "fixedValue": ""
           },
           "actividad": {
@@ -180,8 +558,6 @@
         "subtitle": "PTI + 0601001",
         "category": "Rehabilitación",
         "color": "teal",
-        "updatesPatientMemory": true,
-        "countAsSession": false,
         "rules": {
           "hipotesis": {
             "mode": "none",
@@ -199,8 +575,7 @@
                 "prest_agrup_id": "",
                 "glosa": ""
               }
-            ],
-            "excludeCodes": []
+            ]
           },
           "observaciones": {
             "mode": "none",
@@ -254,8 +629,6 @@
         "subtitle": "2 actividades juntas",
         "category": "Rehabilitación",
         "color": "teal",
-        "updatesPatientMemory": true,
-        "countAsSession": true,
         "rules": {
           "hipotesis": {
             "mode": "none",
@@ -273,8 +646,7 @@
                 "prest_agrup_id": "",
                 "glosa": ""
               }
-            ],
-            "excludeCodes": []
+            ]
           },
           "observaciones": {
             "mode": "none",
@@ -336,21 +708,18 @@
         "subtitle": "Control / Reeval.",
         "category": "Rehabilitación",
         "color": "slate",
-        "updatesPatientMemory": true,
-        "countAsSession": false,
         "rules": {
           "hipotesis": {
-            "mode": "inherit_patient",
+            "mode": "none",
             "fixedValue": ""
           },
           "diagnosticos": {
-            "mode": "inherit_patient",
+            "mode": "none",
             "fixedList": []
           },
           "procedimientos": {
             "mode": "none",
-            "fixedList": [],
-            "excludeCodes": []
+            "fixedList": []
           },
           "observaciones": {
             "mode": "none",
@@ -401,11 +770,9 @@
       {
         "id": "tpl_rehab_credencial",
         "name": "Credencial Discap.",
-        "subtitle": "Puntual (Z736)",
+        "subtitle": "Certificación (Z736)",
         "category": "Rehabilitación",
         "color": "indigo",
-        "updatesPatientMemory": false,
-        "countAsSession": false,
         "rules": {
           "hipotesis": {
             "mode": "fixed",
@@ -423,8 +790,7 @@
           },
           "procedimientos": {
             "mode": "none",
-            "fixedList": [],
-            "excludeCodes": []
+            "fixedList": []
           },
           "observaciones": {
             "mode": "none",
@@ -475,11 +841,9 @@
       {
         "id": "tpl_rehab_ivadec",
         "name": "Aplicación IVADEC",
-        "subtitle": "Puntual (Z736)",
+        "subtitle": "Certificación (Z736)",
         "category": "Rehabilitación",
         "color": "indigo",
-        "updatesPatientMemory": false,
-        "countAsSession": false,
         "rules": {
           "hipotesis": {
             "mode": "fixed",
@@ -497,8 +861,7 @@
           },
           "procedimientos": {
             "mode": "none",
-            "fixedList": [],
-            "excludeCodes": []
+            "fixedList": []
           },
           "observaciones": {
             "mode": "none",
@@ -562,222 +925,15 @@
       }
     ],
     "config": {
-      "excludedRepeatFonasa": [
-        "0601001"
-      ],
       "frequentFonasa": [
         "0601001"
       ]
     }
   },
-  "enfermeria-pscv": {
-    "format": "fichaagil_template_pack_v2",
-    "packName": "Enfermería / Crónicos (PSCV)",
-    "exportedAt": "2026-12-03T13:54:37.678Z",
-    "templates": [
-      {
-        "id": "tpl_enf_pscv",
-        "name": "Control PSCV",
-        "subtitle": "Hereda CIE-10",
-        "category": "Enfermería PSCV",
-        "color": "teal",
-        "updatesPatientMemory": true,
-        "countAsSession": false,
-        "rules": {
-          "hipotesis": {
-            "mode": "inherit_patient",
-            "fixedValue": ""
-          },
-          "diagnosticos": {
-            "mode": "inherit_patient",
-            "fixedList": []
-          },
-          "procedimientos": {
-            "mode": "none",
-            "fixedList": [],
-            "excludeCodes": []
-          },
-          "observaciones": {
-            "mode": "none",
-            "fixedValue": ""
-          },
-          "examenesCompl": {
-            "mode": "fixed",
-            "fixedValue": "Se revisan/solicitan exámenes de control PSCV según vigencia (perfil lipídico, glicemia/HbA1c, creatinina/VFG, RAC)."
-          },
-          "anamnesis": {
-            "mode": "fixed",
-            "fixedValue": "Asiste a control de Programa de Salud Cardiovascular (PSCV). Refiere adherencia a tratamiento farmacológico y medidas no farmacológicas."
-          },
-          "examenFisico": {
-            "mode": "fixed",
-            "fixedValue": "PA: ___/___ mmHg | FC: ___ lpm | Peso: ___ kg | Talla: ___ m | IMC: ___ | CC: ___ cm | Evaluación pie diabético: ___."
-          },
-          "tratamiento": {
-            "mode": "fixed",
-            "fixedValue": "Se educa en alimentación saludable, actividad física y adherencia farmacológica. Se acuerda próximo control."
-          },
-          "actividad": {
-            "enabled": false,
-            "tipoId": "",
-            "tipoText": "",
-            "actividadId": "",
-            "actividadText": "",
-            "subactividadId": "",
-            "subactividadText": ""
-          },
-          "actividades": [],
-          "accionATomar": {
-            "enabled": true,
-            "accionId": "12",
-            "accionText": "CONTROL DE PROGRAMA"
-          }
-        }
-      },
-      {
-        "id": "tpl_enf_empam",
-        "name": "EMPAM / EMPA",
-        "subtitle": "Preventivo puntual",
-        "category": "Enfermería PSCV",
-        "color": "indigo",
-        "updatesPatientMemory": false,
-        "countAsSession": false,
-        "rules": {
-          "hipotesis": {
-            "mode": "fixed",
-            "fixedValue": "Examen de medicina preventiva"
-          },
-          "diagnosticos": {
-            "mode": "fixed",
-            "fixedList": [
-              {
-                "codigo": "Z000",
-                "diagnostico_id": "",
-                "glosa": ""
-              }
-            ]
-          },
-          "procedimientos": {
-            "mode": "none",
-            "fixedList": [],
-            "excludeCodes": []
-          },
-          "observaciones": {
-            "mode": "none",
-            "fixedValue": ""
-          },
-          "examenesCompl": {
-            "mode": "none",
-            "fixedValue": ""
-          },
-          "anamnesis": {
-            "mode": "fixed",
-            "fixedValue": "Usuario asiste para realización de Examen de Medicina Preventiva (EMPA/EMPAM)."
-          },
-          "examenFisico": {
-            "mode": "none",
-            "fixedValue": ""
-          },
-          "tratamiento": {
-            "mode": "fixed",
-            "fixedValue": "Se aplican pautas preventivas correspondientes, consejería breve y entrega de indicaciones."
-          },
-          "actividad": {
-            "enabled": false,
-            "tipoId": "",
-            "tipoText": "",
-            "actividadId": "",
-            "actividadText": "",
-            "subactividadId": "",
-            "subactividadText": ""
-          },
-          "actividades": [],
-          "accionATomar": {
-            "enabled": true,
-            "accionId": "15",
-            "accionText": "CONTROL INTEGRAL"
-          }
-        }
-      },
-      {
-        "id": "tpl_enf_curacion",
-        "name": "Curación / Proc.",
-        "subtitle": "Procedimiento",
-        "category": "Enfermería PSCV",
-        "color": "amber",
-        "updatesPatientMemory": false,
-        "countAsSession": false,
-        "rules": {
-          "hipotesis": {
-            "mode": "none",
-            "fixedValue": ""
-          },
-          "diagnosticos": {
-            "mode": "none",
-            "fixedList": []
-          },
-          "procedimientos": {
-            "mode": "none",
-            "fixedList": [],
-            "excludeCodes": []
-          },
-          "observaciones": {
-            "mode": "fixed",
-            "fixedValue": "Se realiza curación con técnica aséptica, lavado con suero fisiológico y cobertura según evolución."
-          },
-          "examenesCompl": {
-            "mode": "none",
-            "fixedValue": ""
-          },
-          "anamnesis": {
-            "mode": "fixed",
-            "fixedValue": "Asiste a curación programada. Sin signos sistémicos de infección."
-          },
-          "examenFisico": {
-            "mode": "none",
-            "fixedValue": ""
-          },
-          "tratamiento": {
-            "mode": "fixed",
-            "fixedValue": "Mantener apósito limpio y seco. Consultar ante signos de alarma (eritema, calor local, secreción purulenta o fiebre)."
-          },
-          "actividad": {
-            "enabled": false,
-            "tipoId": "",
-            "tipoText": "",
-            "actividadId": "",
-            "actividadText": "",
-            "subactividadId": "",
-            "subactividadText": ""
-          },
-          "actividades": [],
-          "accionATomar": {
-            "enabled": true,
-            "accionId": "18",
-            "accionText": "EN TRATAMIENTO MISMO PROFESIONAL"
-          }
-        }
-      }
-    ],
-    "snippets": [
-      {
-        "id": "snip_enf_pie",
-        "title": "Pie diabético sin lesiones",
-        "targetId": "examen_fisico_aps",
-        "text": "Evaluación de pies: piel indemne, pulsos pedios presentes bilaterales, sensibilidad conservada al monofilamento, sin lesiones activas."
-      },
-      {
-        "id": "snip_enf_alarma",
-        "title": "Signos de alarma",
-        "targetId": "tratamiento_aps",
-        "text": "Se indican signos de alarma y se refuerza consulta oportuna en SAPU/CESFAM en caso de descompensación."
-      }
-    ]
-  },
   "salud-de-la-mujer": {
     "format": "fichaagil_template_pack_v2",
     "packName": "Salud de la Mujer",
-    "exportedAt": "2026-12-03T13:54:37.678Z",
+    "exportedAt": "2026-12-06T15:00:00.000Z",
     "templates": [
       {
         "id": "tpl_mat_ing_prenatal",
@@ -785,8 +941,6 @@
         "subtitle": "Primera atención",
         "category": "Salud de la Mujer",
         "color": "teal",
-        "updatesPatientMemory": true,
-        "countAsSession": false,
         "rules": {
           "hipotesis": {
             "mode": "fixed",
@@ -804,8 +958,7 @@
           },
           "procedimientos": {
             "mode": "none",
-            "fixedList": [],
-            "excludeCodes": []
+            "fixedList": []
           },
           "observaciones": {
             "mode": "fixed",
@@ -850,21 +1003,18 @@
         "subtitle": "Seguimiento",
         "category": "Salud de la Mujer",
         "color": "teal",
-        "updatesPatientMemory": true,
-        "countAsSession": false,
         "rules": {
           "hipotesis": {
-            "mode": "inherit_patient",
+            "mode": "none",
             "fixedValue": ""
           },
           "diagnosticos": {
-            "mode": "inherit_patient",
+            "mode": "none",
             "fixedList": []
           },
           "procedimientos": {
             "mode": "none",
-            "fixedList": [],
-            "excludeCodes": []
+            "fixedList": []
           },
           "observaciones": {
             "mode": "none",
@@ -906,11 +1056,9 @@
       {
         "id": "tpl_mat_gine_pap",
         "name": "Control Gine / PAP",
-        "subtitle": "Preventivo puntual",
+        "subtitle": "Preventivo",
         "category": "Salud de la Mujer",
         "color": "indigo",
-        "updatesPatientMemory": false,
-        "countAsSession": false,
         "rules": {
           "hipotesis": {
             "mode": "none",
@@ -922,8 +1070,7 @@
           },
           "procedimientos": {
             "mode": "none",
-            "fixedList": [],
-            "excludeCodes": []
+            "fixedList": []
           },
           "observaciones": {
             "mode": "fixed",
@@ -971,203 +1118,6 @@
         "text": "Se educa en signos de alarma obstétricos: sangrado vaginal, pérdida de líquido, contracciones frecuentes, cefalea intensa, fotopsias o disminución de movimientos fetales."
       }
     ]
-  },
-  "procedimientos-puntuales": {
-    "format": "fichaagil_template_pack_v2",
-    "packName": "Atenciones puntuales",
-    "exportedAt": "2026-12-03T13:54:37.678Z",
-    "templates": [
-      {
-        "id": "tpl_punt_credencial",
-        "name": "Credencial Discap.",
-        "subtitle": "Puntual (Z736)",
-        "category": "Atenciones puntuales",
-        "color": "indigo",
-        "updatesPatientMemory": false,
-        "countAsSession": false,
-        "rules": {
-          "hipotesis": {
-            "mode": "fixed",
-            "fixedValue": "Trámite credencial de discapacidad"
-          },
-          "diagnosticos": {
-            "mode": "fixed",
-            "fixedList": [
-              {
-                "codigo": "Z736",
-                "diagnostico_id": "",
-                "glosa": ""
-              }
-            ]
-          },
-          "procedimientos": {
-            "mode": "none",
-            "fixedList": [],
-            "excludeCodes": []
-          },
-          "observaciones": {
-            "mode": "none",
-            "fixedValue": ""
-          },
-          "examenesCompl": {
-            "mode": "none",
-            "fixedValue": ""
-          },
-          "anamnesis": {
-            "mode": "fixed",
-            "fixedValue": "Usuario asiste para trámite de credencial de discapacidad."
-          },
-          "examenFisico": {
-            "mode": "none",
-            "fixedValue": ""
-          },
-          "tratamiento": {
-            "mode": "fixed",
-            "fixedValue": "Se realiza orientación y entrega de documentación requerida para trámite de credencial de discapacidad."
-          },
-          "actividad": {
-            "enabled": false,
-            "tipoId": "",
-            "tipoText": "",
-            "actividadId": "",
-            "actividadText": "",
-            "subactividadId": "",
-            "subactividadText": ""
-          },
-          "actividades": [],
-          "accionATomar": {
-            "enabled": true,
-            "accionId": "8",
-            "accionText": "ALTA PROFESIONAL NO MEDICO"
-          }
-        }
-      },
-      {
-        "id": "tpl_punt_ivadec",
-        "name": "Aplicación IVADEC",
-        "subtitle": "Puntual (Z736)",
-        "category": "Atenciones puntuales",
-        "color": "indigo",
-        "updatesPatientMemory": false,
-        "countAsSession": false,
-        "rules": {
-          "hipotesis": {
-            "mode": "fixed",
-            "fixedValue": "Aplicación IVADEC"
-          },
-          "diagnosticos": {
-            "mode": "fixed",
-            "fixedList": [
-              {
-                "codigo": "Z736",
-                "diagnostico_id": "",
-                "glosa": ""
-              }
-            ]
-          },
-          "procedimientos": {
-            "mode": "none",
-            "fixedList": [],
-            "excludeCodes": []
-          },
-          "observaciones": {
-            "mode": "none",
-            "fixedValue": ""
-          },
-          "examenesCompl": {
-            "mode": "none",
-            "fixedValue": ""
-          },
-          "anamnesis": {
-            "mode": "fixed",
-            "fixedValue": "Se aplica instrumento de valoración de desempeño en comunidad (IVADEC) para trámite de credencial de discapacidad."
-          },
-          "examenFisico": {
-            "mode": "none",
-            "fixedValue": ""
-          },
-          "tratamiento": {
-            "mode": "fixed",
-            "fixedValue": "Se realiza aplicación completa de IVADEC y se registra documentación correspondiente para envío a COMPIN."
-          },
-          "actividad": {
-            "enabled": false,
-            "tipoId": "",
-            "tipoText": "",
-            "actividadId": "",
-            "actividadText": "",
-            "subactividadId": "",
-            "subactividadText": ""
-          },
-          "actividades": [],
-          "accionATomar": {
-            "enabled": true,
-            "accionId": "8",
-            "accionText": "ALTA PROFESIONAL NO MEDICO"
-          }
-        }
-      },
-      {
-        "id": "tpl_punt_proc_rapido",
-        "name": "Procedimiento Rápido",
-        "subtitle": "Base personalizable",
-        "category": "Atenciones puntuales",
-        "color": "amber",
-        "updatesPatientMemory": false,
-        "countAsSession": false,
-        "rules": {
-          "hipotesis": {
-            "mode": "none",
-            "fixedValue": ""
-          },
-          "diagnosticos": {
-            "mode": "none",
-            "fixedList": []
-          },
-          "procedimientos": {
-            "mode": "none",
-            "fixedList": [],
-            "excludeCodes": []
-          },
-          "observaciones": {
-            "mode": "fixed",
-            "fixedValue": "Procedimiento realizado sin incidentes, paciente tolera adecuadamente."
-          },
-          "examenesCompl": {
-            "mode": "none",
-            "fixedValue": ""
-          },
-          "anamnesis": {
-            "mode": "none",
-            "fixedValue": ""
-          },
-          "examenFisico": {
-            "mode": "none",
-            "fixedValue": ""
-          },
-          "tratamiento": {
-            "mode": "fixed",
-            "fixedValue": "Indicaciones posteriores entregadas por escrito. Consultar ante signos de alarma."
-          },
-          "actividad": {
-            "enabled": false,
-            "tipoId": "",
-            "tipoText": "",
-            "actividadId": "",
-            "actividadText": "",
-            "subactividadId": "",
-            "subactividadText": ""
-          },
-          "actividades": [],
-          "accionATomar": {
-            "enabled": true,
-            "accionId": "8",
-            "accionText": "ALTA PROFESIONAL NO MEDICO"
-          }
-        }
-      }
-    ],
-    "snippets": []
   }
 };
 
@@ -1190,7 +1140,7 @@
       accion: 'CONTROL DE PROGRAMA'
     },
     pscv: {
-      hipotesis: 'Heredada de última atención (hace 3 meses): HTA + DM2',
+      hipotesis: 'Control de Programa de Salud Cardiovascular (plantilla base)',
       cie10: ['I10', 'E11'],
       actividades: ['CONTROL PSCV (calibrado a tu perfil)'],
       examenes: 'Revisión/solicitud perfil lipídico, HbA1c, creatinina/VFG y RAC según vigencia.',
@@ -1202,33 +1152,33 @@
   const TUTORIAL_STEPS = [
     {
       title: '1. Instala FichaAgil gratis en tu navegador',
-      desc: 'FichaAgil funciona en Google Chrome y Microsoft Edge con el permiso mínimo indispensable (almacenamiento local/sync) y sin registro ni suscripciones.',
+      desc: 'FichaAgil funciona en Google Chrome y Microsoft Edge con el permiso mínimo indispensable (almacenamiento local/sync), sin datos de pacientes y sin registros ni suscripciones.',
       items: [
-        'Instala la extensión desde Chrome Web Store o Microsoft Edge Add-ons (o en Modo desarrollador si estás probando el archivo .zip).',
+        'Instala la extensión desde Chrome Web Store o Microsoft Edge Add-ons.',
         'Abre una ficha de atención en RAS Valdivia: verás aparecer la ventana flotante movible de FichaAgil.',
         'Puedes arrastrarla desde su cabecera (⋮⋮) o cambiarla de lado (⇄) para que nunca tape tus campos.'
       ],
-      tip: 'Al abrirla por primera vez, tu repositorio parte 100% limpio para que tú decidas qué plantillas grabar o qué Pack descargar.'
+      tip: 'Al abrirla por primera vez, tu espacio parte 100% limpio para que tú decidas qué plantillas genéricas grabar o qué Pack descargar.'
     },
     {
-      title: '2. Graba una atención real como Plantilla en 1 clic',
-      desc: 'No necesitas configurar campos técnicos manualmente: llena una ficha real en RAS tal como la haces siempre y deja que FichaAgil la lea completa.',
+      title: '2. Graba una plantilla genérica en 1 clic',
+      desc: 'No necesitas configurar campos técnicos manualmente: llena los textos y códigos genéricos en pantalla (Ficha Completa o Atención Abreviada) y deja que FichaAgil los capture.',
       items: [
-        'Completa en RAS los textos que quieras reutilizar: Anamnesis, Examen físico, Hipótesis, CIE-10, Actividades, Observaciones (Procedimientos), FONASA, Exámenes complementarios, Tratamiento y Acción a tomar.',
+        'Completa los textos genéricos que quieras reutilizar: Anamnesis, Examen físico, Hipótesis, CIE-10, Actividades, Observaciones, FONASA, Exámenes complementarios, Tratamiento y Acción a tomar (o Motivo y Observaciones en Atención Abreviada).',
         'Abre la pestaña Plantillas en FichaAgil y presiona ● Grabar ficha actual como Plantilla.',
-        'Revisa el resumen verde "Detectado de la ficha actual", ponle un Nombre (ej. Control Prenatal), asigna su Pack / Grupo y elige qué campos quedan como Texto fijo o Heredar del usuario.'
+        'Revisa el resumen verde, verifica no incluir nombres ni datos personales de pacientes, ponle un Nombre y asigna su Pack / Grupo.'
       ],
-      tip: 'Nunca se guardan datos personales del paciente dentro de una plantilla: solo se capturan textos genéricos, códigos y reglas.'
+      tip: 'FichaAgil jamás lee RUTs ni datos personales de pacientes: solo almacena las plantillas genéricas que tú confirmas.'
     },
     {
       title: '3. Agrupa en Packs y usa múltiples actividades juntas',
       desc: 'Cada profesional tiene flujos distintos: agrupa tus botones por programa y combina varias actividades en una sola atención cuando lo necesites.',
       items: [
         'Asigna el mismo Pack / Grupo (ej. Salud de la Mujer, Enfermería PSCV o Rehabilitación) para ver tus botones en carpetas desplegables ordenadas.',
-        '¿Tu atención lleva 2 o más actividades (ej. Ingreso + Sesión o Control + Consejería)? Agrégalas en RAS antes de grabar, o usa el botón + Leer de la ficha dentro del editor para ir sumando actividades a la misma plantilla.',
+        '¿Tu atención lleva 2 o más actividades (ej. Ingreso + Sesión o Control + Consejería)? Agrégalas en RAS antes de grabar, o usa el botón + Leer de la ficha dentro del editor para sumar actividades a la misma plantilla.',
         'Al aplicar la plantilla, FichaAgil agrega cada actividad en orden, esperando las cargas de RAS y verificando que queden en la grilla.'
       ],
-      tip: 'Si marcas una plantilla como "Puntual" (desmarcando "Recordar/actualizar memoria del usuario"), esa atención no sobrescribirá el historial habitual del paciente.'
+      tip: 'FichaAgil también detecta automáticamente el modo Atención Abreviada (Motivo de consulta, Observaciones y FONASA).'
     },
     {
       title: '4. Importa un Pack del Repositorio (o comparte el tuyo)',
@@ -1238,17 +1188,17 @@
         'En FichaAgil, ve a Plantillas → Importar Pack (o directamente desde la tarjeta de bienvenida) y selecciona el archivo descargado.',
         'Como las actividades en RAS dependen de tu perfil profesional, si un Pack comunitario trae actividades referenciales, edita la plantilla y pulsa + Leer de la ficha una vez para calibrarlas a tu sesión.'
       ],
-      tip: 'Desde Plantillas también tienes un botón Exportar por cada Pack para compartir tu propio protocolo con colegas de tu CESFAM.'
+      tip: 'Desde Plantillas también tienes un botón Exportar por cada Pack para compartir tus protocolos genéricos con colegas.'
     },
     {
-      title: '5. Textos rápidos, memoria opcional, Nube y PIN local',
-      desc: 'Trabaja con la misma comodidad en el CESFAM y en tu casa, cuidando siempre la privacidad en computadores compartidos.',
+      title: '5. Textos rápidos, Perfiles de box compartido, Nube y PIN',
+      desc: 'Mantén tus plantillas ordenadas en boxes donde trabajan varios profesionales, con respaldo fácil en .json.',
       items: [
         'En Textos rápidos guarda frases frecuentes (ej. signos de alarma, examen físico normal) e insértalas directo donde esté tu cursor.',
-        'En Config puedes activar o desactivar la memoria local de pacientes: si está activa, recuerda la fecha y el tiempo transcurrido desde la última atención, sin imponer intervalos fijos de control.',
-        'Con tu sesión de Chrome/Edge activa, tus plantillas y textos se sincronizan solos en tu casa (☁), mientras que pacientes y PIN (SHA-256) quedan 100% en tu PC local.'
+        'En Config o desde el menú superior (👤) puedes crear perfiles independientes por profesional en el mismo computador (cambio manual, sin leer RUT).',
+        'Exporta tu perfil en .json desde Config para llevar tus plantillas a otro equipo, o activa la sincronización opcional de tu navegador (☁) en un perfil. Opcionalmente puedes activar un PIN local (SHA-256) para evitar ediciones accidentales.'
       ],
-      tip: 'Si compartes el box con otros profesionales, activa un PIN de 4 a 6 dígitos en Config y usa el candado 🔒 al levantarte.'
+      tip: 'Todos los archivos .json exportados contienen exclusivamente plantillas y textos genéricos: nunca incluyen PIN ni datos personales.'
     }
   ];
 
@@ -1457,13 +1407,9 @@
   }
 
   function describeRule(label, rule) {
-    if (!rule || rule.mode === 'none') return '';
-    if (rule.mode === 'inherit_patient') return `<li><b>${label}:</b> Hereda última atención del usuario</li>`;
-    if (rule.mode === 'fixed' && rule.fixedValue) {
-      const preview = rule.fixedValue.length > 120 ? rule.fixedValue.slice(0, 120) + '…' : rule.fixedValue;
-      return `<li><b>${label}:</b> ${esc(preview)}</li>`;
-    }
-    return '';
+    if (!rule || rule.mode !== 'fixed' || !rule.fixedValue) return '';
+    const preview = rule.fixedValue.length > 120 ? rule.fixedValue.slice(0, 120) + '…' : rule.fixedValue;
+    return `<li><b>${label}:</b> ${esc(preview)}</li>`;
   }
 
   async function openPackModal(packId) {
@@ -1480,14 +1426,6 @@
     const body = document.getElementById('modal-body');
     const blocks = [];
 
-    if (data.config?.excludedRepeatFonasa?.length) {
-      blocks.push(`
-        <div class="step-tip">
-          <strong>Configuración del pack:</strong> excluye automáticamente los códigos FONASA <code>${esc(data.config.excludedRepeatFonasa.join(', '))}</code> al replicar prestaciones en sesiones sucesivas.
-        </div>
-      `);
-    }
-
     for (const tpl of data.templates || []) {
       const r = tpl.rules || {};
       const acts = Array.isArray(r.actividades) && r.actividades.length
@@ -1499,20 +1437,16 @@
         describeRule('Anamnesis', r.anamnesis),
         describeRule('Examen físico', r.examenFisico),
         describeRule('Hipótesis', r.hipotesis),
-        r.diagnosticos?.mode === 'inherit_patient'
-          ? '<li><b>CIE-10:</b> Hereda del usuario</li>'
-          : r.diagnosticos?.mode === 'fixed' && r.diagnosticos.fixedList?.length
-            ? `<li><b>CIE-10:</b> ${esc(r.diagnosticos.fixedList.map(d => d.codigo).join(', '))}</li>`
-            : '',
+        r.diagnosticos?.mode === 'fixed' && r.diagnosticos.fixedList?.length
+          ? `<li><b>CIE-10:</b> ${esc(r.diagnosticos.fixedList.map(d => d.codigo).join(', '))}</li>`
+          : '',
         acts.length
           ? `<li><b>Actividades (${acts.length}):</b> ${esc(acts.map(a => [a.tipoText, a.subactividadText || a.actividadText].filter(Boolean).join(' › ')).join('  +  '))}</li>`
           : '<li><b>Actividades:</b> Calibrar con "+ Leer de la ficha" según tu perfil</li>',
         describeRule('Observaciones', r.observaciones),
-        r.procedimientos?.mode === 'inherit_patient'
-          ? '<li><b>FONASA:</b> Hereda prestaciones del usuario</li>'
-          : r.procedimientos?.mode === 'fixed' && r.procedimientos.fixedList?.length
-            ? `<li><b>FONASA:</b> ${esc(r.procedimientos.fixedList.map(p => p.codigo).join(', '))}</li>`
-            : '',
+        r.procedimientos?.mode === 'fixed' && r.procedimientos.fixedList?.length
+          ? `<li><b>FONASA:</b> ${esc(r.procedimientos.fixedList.map(p => p.codigo).join(', '))}</li>`
+          : '',
         describeRule('Ex. complementarios', r.examenesCompl),
         describeRule('Tratamiento', r.tratamiento),
         r.accionATomar?.enabled && r.accionATomar.accionText
@@ -1526,7 +1460,7 @@
         <div class="modal-tpl-card">
           <div class="modal-tpl-head">
             <strong>${esc(tpl.name)}</strong>
-            <span class="modal-tpl-meta">${tpl.updatesPatientMemory ? 'Actualiza memoria local' : 'Atención puntual'}</span>
+            <span class="modal-tpl-meta">${tpl.formType === 'atencion_abrev' ? 'Atención Abreviada' : 'Plantilla genérica'}</span>
           </div>
           <ul class="modal-rule-list">${rulesHtml}</ul>
         </div>
