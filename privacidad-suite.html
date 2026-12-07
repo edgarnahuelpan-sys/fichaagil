@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Privacidad — FichaAgil Suite (Edición Privada)</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="Política de privacidad oficial de FichaAgil Suite - Edición Privada (v3.2.1+). Almacenamiento 100% local en el dispositivo, sin servidores externos ni exportación de datos de pacientes." />
+  <link rel="icon" type="image/png" href="assets/icon128.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/icon128.png" alt="Logo FichaAgil" />
+        <span>FichaAgil Suite</span>
+      </a>
+      <div class="header-actions">
+        <a class="btn btn-sm" href="index.html">← Ir a FichaAgil</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <article class="prose-wrap">
+        <span class="eyebrow">Edición Privada · Uso Interno Autorizado</span>
+        <h1>Política de Privacidad — FichaAgil Suite (Edición Privada)</h1>
+        <p class="prose-date">Última actualización: diciembre de 2026 · Aplica a FichaAgil Suite - Edición Privada v3.2.1+ (Google Chrome y Microsoft Edge)</p>
+
+        <div class="prose-highlight">
+          <strong>Resumen directo:</strong> FichaAgil Suite <strong>no recopila, no vende y no transmite a ningún servidor externo</strong> datos personales ni información clínica. Toda memoria local de seguimiento, vínculo de sesión y PIN permanecen estrictamente en el almacenamiento local del equipo del usuario (<code>chrome.storage.local</code>), nunca suben a la nube ni se exportan en archivos.
+        </div>
+
+        <h2>1. Finalidad única de la extensión</h2>
+        <p>
+          FichaAgil Suite - Edición Privada es una herramienta interna y gratuita de productividad destinada a equipos clínicos autorizados de Atención Primaria de Salud (APS) para agilizar el llenado manual de formularios repetitivos (Ficha Completa y Atención Abreviada) mediante plantillas propias multi-actividad, textos rápidos, perfiles independientes por profesional y memoria local opcional de última atención. FichaAgil Suite <strong>nunca guarda ni envía fichas automáticamente</strong>; el profesional siempre revisa y confirma manualmente cada registro.
+        </p>
+
+        <h2>2. Qué datos se almacenan y dónde</h2>
+        <ul>
+          <li>
+            <strong>Plantillas genéricas, textos rápidos y preferencias (<code>chrome.storage.local</code> y opcionalmente <code>chrome.storage.sync</code>):</strong>
+            si el usuario activa la sincronización opcional de su navegador en un perfil (máximo 1 perfil por navegador), Chrome o Edge sincronizan exclusivamente sus plantillas genéricas, textos predeterminados y códigos frecuentes de catálogo. Estos elementos <strong>nunca</strong> contienen datos de pacientes, PIN ni identificadores del profesional.
+          </li>
+          <li>
+            <strong>Memoria local opcional de última atención (exclusivamente <code>chrome.storage.local</code>):</strong>
+            si el profesional mantiene activada la memoria local en su equipo autorizado, el navegador guarda únicamente en ese computador específico referencias de la última atención (identificador local, fecha, diagnósticos y prestaciones previas) para agilizar controles sucesivos. Esta información <strong>nunca se sincroniza en la nube</strong>, <strong>nunca se transmite a servidores externos</strong> y <strong>no se exporta</strong> en archivos salientes. Puede desactivarse o borrarse en cualquier momento desde las pestañas <strong>Usuarios</strong> o <strong>Config</strong>.
+          </li>
+          <li>
+            <strong>Perfiles locales y vínculo opcional de sesión (exclusivamente <code>chrome.storage.local</code>):</strong>
+            para equipos compartidos, permite crear perfiles aislados por profesional y vincular opcionalmente un perfil a la sesión local del sistema clínico para facilitar el cambio de turno. Esta información permanece 100% local en el dispositivo y jamás se transmite ni sincroniza.
+          </li>
+          <li>
+            <strong>PIN local opcional (exclusivamente <code>chrome.storage.local</code>):</strong>
+            si el usuario activa un PIN por perfil, se guarda únicamente como hash criptográfico <strong>SHA-256 con salt aleatorio</strong> en almacenamiento local, nunca se sincroniza y nunca sale del navegador.
+          </li>
+        </ul>
+
+        <h2>3. Permisos solicitados</h2>
+        <ul>
+          <li>
+            <strong><code>storage</code>:</strong> utilizado exclusivamente para almacenar dentro del navegador los perfiles locales, plantillas genéricas, textos rápidos, preferencias, PIN local (hash SHA-256) y memoria local opcional de seguimiento.
+          </li>
+          <li>
+            <strong>Acceso al sitio clínico configurado (<code>rasvaldivia.cl</code>, pantalla <code>Rcec_detalle_atencion*</code>):</strong>
+            limitado estrictamente a la pantalla de atención clínica donde el usuario autorizado activa la extensión, únicamente para leer y rellenar campos del formulario local a solicitud del profesional. No accede a otras pestañas ni envía datos fuera del navegador.
+          </li>
+        </ul>
+
+        <h2>4. Exportación e importación de archivos (.json)</h2>
+        <p>
+          Por privacidad clínica, los archivos <code>.json</code> exportados desde FichaAgil Suite (Packs y Perfiles) contienen <strong>exclusivamente plantillas genéricas, textos rápidos y códigos de catálogo</strong>, excluyendo técnicamente datos de pacientes y PIN. La función de importación mantiene compatibilidad únicamente para migración local desde versiones previas dentro del mismo equipo autorizado.
+        </p>
+
+        <h2>5. Cero código remoto, cero analítica y cero servidores externos</h2>
+        <p>
+          FichaAgil Suite se ejecuta 100% de forma local en el navegador: no utiliza código alojado de forma remota, no incluye rastreadores, publicidad, cookies de terceros ni telemetría, y no realiza conexiones de red hacia servidores del desarrollador ni de terceros. Ningún dato se vende, transfiere ni comparte con terceros bajo ninguna circunstancia.
+        </p>
+
+        <h2>6. Independencia institucional y responsabilidad de uso</h2>
+        <p>
+          FichaAgil Suite es una herramienta independiente de apoyo a la digitación, no afiliada, patrocinada ni respaldada oficialmente por RAS Valdivia ni por ningún Servicio de Salud o entidad gubernamental. No constituye un dispositivo médico y el profesional es siempre responsable de revisar la exactitud de cada ficha antes de guardarla, de activar resguardos locales (PIN y cierre de sesión) y de cumplir la Ley N° 20.584 y las políticas de seguridad informática de su establecimiento.
+        </p>
+
+        <h2>7. Control del usuario y eliminación de datos</h2>
+        <p>
+          Puedes eliminar registros individuales desde la pestaña <strong>Usuarios</strong>, desactivar la memoria local en <strong>Config</strong>, restablecer por completo un perfil o desinstalar la extensión en cualquier momento para borrar todo el almacenamiento local.
+        </p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>FichaAgil Suite v3.2.1 (Edición Privada)</strong> · Herramienta independiente para equipos APS autorizados.
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Inicio</a>
+        <a href="privacidad.html">Privacidad (Edición Pública)</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
